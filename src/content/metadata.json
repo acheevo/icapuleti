@@ -1,0 +1,66 @@
+{
+  "it": {
+    "description": "I Capuleti di Giuseppe Innamorato, ristorante e pizzeria a Montecchio Maggiore. Cucina veneta, pizza e dolci fatti in casa. Consulta il menù, gli orari e le indicazioni. Prenota al numero 0444 490009.",
+    "titleSuffix": "Ristorante e pizzeria a Montecchio Maggiore",
+    "skip": "Vai al contenuto",
+    "structuredData": {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "I Capuleti di Innamorato Giuseppe",
+      "servesCuisine": [
+        "Veneta",
+        "Italiana",
+        "Pizza"
+      ],
+      "telephone": "+39 0444 490009",
+      "acceptsReservations": true,
+      "hasMenu": {
+        "@type": "Menu",
+        "@id": "#menu",
+        "name": "Menù di I Capuleti",
+        "inLanguage": "it"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=I%20Capuleti%2C%20Largo%20Vittorio%20Boschetti%209%2C%2036075%20Montecchio%20Maggiore%20VI",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Largo Vittorio Boschetti, 9",
+        "addressLocality": "Montecchio Maggiore",
+        "addressRegion": "VI",
+        "postalCode": "36075",
+        "addressCountry": "IT"
+      }
+    }
+  },
+  "en": {
+    "description": "I Capuleti, Giuseppe Innamorato’s restaurant and pizzeria in Montecchio Maggiore. Explore our menu, find opening hours and directions, or call +39 0444 490009 to book.",
+    "titleSuffix": "Restaurant and pizzeria in Montecchio Maggiore",
+    "skip": "Skip to content",
+    "structuredData": {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "I Capuleti di Innamorato Giuseppe",
+      "servesCuisine": [
+        "Venetian",
+        "Italian",
+        "Pizza"
+      ],
+      "telephone": "+39 0444 490009",
+      "acceptsReservations": true,
+      "hasMenu": {
+        "@type": "Menu",
+        "@id": "#menu",
+        "name": "I Capuleti menu",
+        "inLanguage": "en"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=I%20Capuleti%2C%20Largo%20Vittorio%20Boschetti%209%2C%2036075%20Montecchio%20Maggiore%20VI",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Largo Vittorio Boschetti, 9",
+        "addressLocality": "Montecchio Maggiore",
+        "addressRegion": "VI",
+        "postalCode": "36075",
+        "addressCountry": "IT"
+      }
+    }
+  }
+}

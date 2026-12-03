@@ -1,119 +1,36 @@
-import { useState } from 'react';
-import { Container, Button } from '@/components/ui';
+import { isEnglish } from '@/content/restaurant';
 import { APP_CONFIG } from '@/config/app';
 
-interface HeaderProps {
-  className?: string;
-}
-
-const Header = ({ className }: HeaderProps) => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+export default function Header() {
   return (
-    <header className={`bg-white/80 backdrop-blur-md border-b border-gray-200/50 sticky top-0 z-50 ${className || ''}`}>
-      <Container>
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <div className="flex items-center">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-linear-to-br/srgb from-primary-500 to-accent-500 rounded-lg flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <span className="text-xl font-bold text-gray-900 font-display">
-                {APP_CONFIG.name}
-              </span>
-            </div>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center space-x-8">
-            <a href="#features" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium relative group">
-              Features
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#pricing" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium relative group">
-              Pricing
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#docs" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium relative group">
-              Docs
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-            <a href="#blog" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium relative group">
-              Blog
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-200 group-hover:w-full"></span>
-            </a>
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm" className="text-gray-600 hover:text-gray-900">
-              Sign In
-            </Button>
-            <Button
-              size="sm"
-              className="bg-linear-to-r/srgb from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200"
-            >
-              Get Started
-            </Button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              type="button"
-              aria-controls="mobile-navigation"
-              aria-expanded={isMobileMenuOpen}
-              aria-label={isMobileMenuOpen ? 'Close navigation' : 'Open navigation'}
-              onClick={() => setIsMobileMenuOpen(open => !open)}
-              className="p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200"
-            >
-              <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {isMobileMenuOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
+    <>
+      <header className="masthead">
+        <div className="wrap masthead-inner">
+          <a className="brand" href="#inizio">
+            <img src="/assets/logo-capuleti.png" alt="" width={105} height={104} />
+            <span><span className="brand-name">{APP_CONFIG.name}</span><span className="brand-detail">{isEnglish ? "by Giuseppe Innamorato" : "di Giuseppe Innamorato"}</span></span>
+          </a>
+          <nav className="nav" aria-label={isEnglish ? "Main navigation" : "Navigazione principale"}><a href="#menu">{isEnglish ? "Menu" : "Menù"}</a><a href="#chi-siamo">{isEnglish ? "About us" : "Chi siamo"}</a><a href="#visita">{isEnglish ? "Hours and location" : "Orari e contatti"}</a></nav>
+          <div className="header-actions">
+            <nav className="header-social" aria-label={isEnglish ? "Social and delivery" : "Social e consegna"}>
+              <div className="header-social-links"><a href="https://www.facebook.com/icapuleti/" className="social-facebook" aria-label={isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-facebook" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-facebook" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}</span></span></a><a href="https://www.instagram.com/ristorantepizzeriaicapuleti/" className="social-instagram" aria-label={isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-instagram" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-instagram" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}</span></span></a><a href={isEnglish ? "https://deliveroo.it/en/menu/vicenza/montecchio-maggiore/i-capuleti" : "https://deliveroo.it/it/menu/vicenza/montecchio-maggiore/i-capuleti"} className="social-deliveroo" aria-label={isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-deliveroo" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-deliveroo" /></svg><span className="social-label-text">{isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}</span></span></a></div>
+            </nav>
+            <details className="language-switch">
+              <summary aria-label={isEnglish ? "EN, English, change language" : "IT, italiano, cambia lingua"}><svg className="language-flag" aria-hidden="true"><use href={isEnglish ? "#flag-en" : "#flag-it"} /></svg><span>{isEnglish ? "EN" : "IT"}</span><span className="language-chevron" aria-hidden="true" /></summary>
+              <div className="language-options"><a href="/" lang="it" hrefLang="it" aria-current={isEnglish ? undefined : "true"}><svg className="language-flag" aria-hidden="true"><use href="#flag-it" /></svg><span>{"Italiano"}</span></a><a href="/en.html" lang="en" hrefLang="en" aria-current={isEnglish ? "true" : undefined}><svg className="language-flag" aria-hidden="true"><use href="#flag-en" /></svg><span>{"English"}</span></a></div>
+            </details>
           </div>
         </div>
-
-        {/* Mobile Navigation */}
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          hidden={!isMobileMenuOpen}
-          className="md:hidden py-4 border-t border-gray-200 motion-safe:animate-slide-down"
-        >
-          <div className="flex flex-col space-y-4">
-            <a href="#features" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium py-2">
-              Features
-            </a>
-            <a href="#pricing" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium py-2">
-              Pricing
-            </a>
-            <a href="#docs" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium py-2">
-              Docs
-            </a>
-            <a href="#blog" className="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium py-2">
-              Blog
-            </a>
-            <div className="flex flex-col space-y-3 pt-4 border-t border-gray-200">
-              <Button variant="ghost" size="sm" className="justify-start">
-                Sign In
-              </Button>
-              <Button size="sm" className="bg-linear-to-r/srgb from-primary-600 to-primary-700">
-                Get Started
-              </Button>
-            </div>
-          </div>
-        </nav>
-      </Container>
-    </header>
+      </header>
+      <nav className="mobile-actions" aria-label={isEnglish ? "Quick actions" : "Azioni rapide"}>
+        <a href="#menu">{isEnglish ? "Menu" : "Menù"}</a>
+        <a href={isEnglish ? "https://deliveroo.it/en/menu/vicenza/montecchio-maggiore/i-capuleti" : "https://deliveroo.it/it/menu/vicenza/montecchio-maggiore/i-capuleti"}>{"Deliveroo"}</a>
+        <details className="language-switch">
+          <summary aria-label={isEnglish ? "EN, English, change language" : "IT, italiano, cambia lingua"}><svg className="language-flag" aria-hidden="true"><use href={isEnglish ? "#flag-en" : "#flag-it"} /></svg><span>{isEnglish ? "EN" : "IT"}</span><span className="language-chevron" aria-hidden="true" /></summary>
+          <div className="language-options"><a href="/" lang="it" hrefLang="it" aria-current={isEnglish ? undefined : "true"}><svg className="language-flag" aria-hidden="true"><use href="#flag-it" /></svg><span>{"Italiano"}</span></a><a href="/en.html" lang="en" hrefLang="en" aria-current={isEnglish ? "true" : undefined}><svg className="language-flag" aria-hidden="true"><use href="#flag-en" /></svg><span>{"English"}</span></a></div>
+        </details>
+        <a href="tel:+390444490009" aria-label={isEnglish ? "Call to book" : "Chiama per prenotare"}>{isEnglish ? "Call" : "Chiama"}</a>
+      </nav>
+    </>
   );
-};
-
-export default Header;
+}

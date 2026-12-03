@@ -27,4 +27,8 @@ export default defineConfig([
     files: ['eslint.config.js', 'vite.config.ts'],
     languageOptions: { globals: globals.node },
   },
+  {
+    files: ['src/lib/restaurant/*.js'],
+    languageOptions: { globals: globals.browser },
+  },
 ])

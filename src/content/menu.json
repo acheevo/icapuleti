@@ -1,0 +1,342 @@
+{
+  "seafoodStarters": {
+    "it": [
+      {"id": "seafoodStarters-1", "name": "Antipasto di mare", "price": "€ 16,00", "description": "cocktail di gamberetti, cozze, insalata di mare, alici e salmone"},
+      {"id": "seafoodStarters-2", "name": "Cocktail di gamberetti in salsa rosa", "price": "€ 9,00"},
+      {"id": "seafoodStarters-3", "name": "Insalata di mare", "price": "€ 12,00"},
+      {"id": "seafoodStarters-4", "name": "Capesante gratinate", "price": "€ 3,00 cad."},
+      {"id": "seafoodStarters-5", "name": "Pepata di cozze", "price": "€ 12,00"},
+      {"id": "seafoodStarters-6", "name": "Crostone con salmone norvegese affumicato e burratina pugliese", "price": "€ 12,00"}
+    ],
+    "en": [
+      {"id": "seafoodStarters-1", "name": "Seafood starter", "price": "€ 16,00", "description": "Shrimp cocktail, mussels, seafood salad, anchovies and salmon", "searchAlias": "Antipasto di mare cocktail di gamberetti, cozze, insalata di mare, alici e salmone"},
+      {"id": "seafoodStarters-2", "name": "Shrimp cocktail with pink sauce", "price": "€ 9,00", "searchAlias": "Cocktail di gamberetti in salsa rosa"},
+      {"id": "seafoodStarters-3", "name": "Seafood salad", "price": "€ 12,00", "searchAlias": "Insalata di mare"},
+      {"id": "seafoodStarters-4", "name": "Scallops au gratin", "price": "€ 3,00 each", "searchAlias": "Capesante gratinate"},
+      {"id": "seafoodStarters-5", "name": "Peppered mussels", "price": "€ 12,00", "searchAlias": "Pepata di cozze"},
+      {"id": "seafoodStarters-6", "name": "Toast with Norwegian smoked salmon and Puglian burrata", "price": "€ 12,00", "searchAlias": "Crostone con salmone norvegese affumicato e burratina pugliese"}
+    ]
+  },
+  "seafoodFirstCourses": {
+    "it": [
+      {"id": "seafoodFirstCourses-1", "name": "Spaghetti “del cambusiere”", "price": "€ 16,00", "description": "cozze, vongole, gamberone, scampi, insalata di mare e cannolicchi"},
+      {"id": "seafoodFirstCourses-2", "name": "Spaghetti alle vongole (in bianco)", "price": "€ 15,00"},
+      {"id": "seafoodFirstCourses-3", "name": "Paccheri alla Luciana", "price": "€ 14,00"},
+      {"id": "seafoodFirstCourses-4", "name": "Bigoli con Baccalà alla vicentina", "price": "€ 13,00"},
+      {"id": "seafoodFirstCourses-5", "name": "Gnocchi fatti in casa", "price": "€ 14,00", "description": "con gamberetti, salmone, polpa di granchio e zucchine"},
+      {"id": "seafoodFirstCourses-6", "name": "Tagliolini al nero di seppia con calamari", "price": "€ 13,00"},
+      {"id": "seafoodFirstCourses-7", "name": "Tagliolini all’astice", "price": "€ 16,00 a persona", "description": "(minimo 2 persone)"},
+      {"id": "seafoodFirstCourses-8", "name": "Tagliolini capesante e porcini", "price": "€ 14,00"}
+    ],
+    "en": [
+      {"id": "seafoodFirstCourses-1", "name": "Spaghetti “del cambusiere”", "price": "€ 16,00", "description": "Mussels, clams, king prawn, langoustines, seafood salad and razor clams", "searchAlias": "Spaghetti “del cambusiere” cozze, vongole, gamberone, scampi, insalata di mare e cannolicchi"},
+      {"id": "seafoodFirstCourses-2", "name": "Spaghetti with clams (no tomato)", "price": "€ 15,00", "searchAlias": "Spaghetti alle vongole (in bianco)"},
+      {"id": "seafoodFirstCourses-3", "name": "Paccheri alla Luciana", "price": "€ 14,00", "searchAlias": "Paccheri alla Luciana"},
+      {"id": "seafoodFirstCourses-4", "name": "Bigoli with Vicenza-style cod", "price": "€ 13,00", "searchAlias": "Bigoli con Baccalà alla vicentina"},
+      {"id": "seafoodFirstCourses-5", "name": "Homemade gnocchi", "price": "€ 14,00", "description": "With shrimp, salmon, crab meat and courgettes", "searchAlias": "Gnocchi fatti in casa con gamberetti, salmone, polpa di granchio e zucchine"},
+      {"id": "seafoodFirstCourses-6", "name": "Squid-ink tagliolini with squid", "price": "€ 13,00", "searchAlias": "Tagliolini al nero di seppia con calamari"},
+      {"id": "seafoodFirstCourses-7", "name": "Lobster tagliolini", "price": "€ 16,00 per person", "description": "Minimum two guests", "searchAlias": "Tagliolini all’astice (minimo 2 persone)"},
+      {"id": "seafoodFirstCourses-8", "name": "Tagliolini with scallops and porcini", "price": "€ 14,00", "searchAlias": "Tagliolini capesante e porcini"}
+    ]
+  },
+  "seafoodMains": {
+    "it": [
+      {"id": "seafoodMains-1", "name": "Grigliata di pesce", "price": "€ 20,00", "description": "Gamberoni, scampi, orata, seppie, salmone, mazzancolle"},
+      {"id": "seafoodMains-2", "name": "Frittura di pesce misto", "price": "€ 16,00"},
+      {"id": "seafoodMains-3", "name": "Sgusciata di pesce", "price": "€ 15,00", "description": "Cozze, vongole, polipo, seppia, code di mazzancolla"},
+      {"id": "seafoodMains-4", "name": "Baccalà alla vicentina con polenta", "price": "€ 16,00"},
+      {"id": "seafoodMains-5", "name": "Orata", "price": "€ 17,00", "description": "con patate, olive e pomodori ciliegino"},
+      {"id": "seafoodMains-6", "name": "Polipo alla griglia", "price": "€ 17,00", "description": "con patate lesse prezzemolate"},
+      {"id": "seafoodMains-7", "name": "Filetti di salmone grigliati", "price": "€ 15,00", "description": "su letto di rucola e pomodorini"},
+      {"id": "seafoodMains-8", "name": "Tagliata di tonno", "price": "€ 15,00", "description": "con cipolla di tropea in agrodolce"},
+      {"id": "seafoodMains-9", "name": "Filetti di salmone alla griglia", "price": "€ 15,00", "description": "su letto di rucola e pomodorini"}
+    ],
+    "en": [
+      {"id": "seafoodMains-1", "name": "Grilled seafood platter", "price": "€ 20,00", "description": "King prawns, langoustines, sea bream, cuttlefish, salmon and prawns", "searchAlias": "Grigliata di pesce Gamberoni, scampi, orata, seppie, salmone, mazzancolle"},
+      {"id": "seafoodMains-2", "name": "Mixed fried seafood", "price": "€ 16,00", "searchAlias": "Frittura di pesce misto"},
+      {"id": "seafoodMains-3", "name": "Shelled seafood medley", "price": "€ 15,00", "description": "Mussels, clams, octopus, cuttlefish and prawn tails", "searchAlias": "Sgusciata di pesce Cozze, vongole, polipo, seppia, code di mazzancolla"},
+      {"id": "seafoodMains-4", "name": "Vicenza-style cod with polenta", "price": "€ 16,00", "searchAlias": "Baccalà alla vicentina con polenta"},
+      {"id": "seafoodMains-5", "name": "Sea bream", "price": "€ 17,00", "description": "With potatoes, olives and cherry tomatoes", "searchAlias": "Orata con patate, olive e pomodori ciliegino"},
+      {"id": "seafoodMains-6", "name": "Grilled octopus", "price": "€ 17,00", "description": "With boiled potatoes and parsley", "searchAlias": "Polipo alla griglia con patate lesse prezzemolate"},
+      {"id": "seafoodMains-7", "name": "Grilled salmon fillets", "price": "€ 15,00", "description": "On a bed of rocket and cherry tomatoes", "searchAlias": "Filetti di salmone grigliati su letto di rucola e pomodorini"},
+      {"id": "seafoodMains-8", "name": "Sliced tuna", "price": "€ 15,00", "description": "With sweet-and-sour Tropea onion", "searchAlias": "Tagliata di tonno con cipolla di tropea in agrodolce"},
+      {"id": "seafoodMains-9", "name": "Grilled salmon fillets", "price": "€ 15,00", "description": "On a bed of rocket and cherry tomatoes", "searchAlias": "Filetti di salmone alla griglia su letto di rucola e pomodorini"}
+    ]
+  },
+  "starters": {
+    "it": [
+      {"id": "starters-1", "name": "Antipasto del contadino", "price": "€ 12,00", "description": "affettati e formaggi misti con olive"},
+      {"id": "starters-2", "name": "Bresaola, rucola e grana a scaglie", "price": "€ 9,00"},
+      {"id": "starters-3", "name": "Polenta, funghi e sopressa", "price": "€ 9,00"},
+      {"id": "starters-4", "name": "Prosciutto crudo e burrata pugliese", "price": "€ 11,00"},
+      {"id": "starters-5", "name": "Caprese di bufala", "price": "€ 10,00"}
+    ],
+    "en": [
+      {"id": "starters-1", "name": "Farmer’s platter", "price": "€ 12,00", "description": "Mixed cured meats and cheeses with olives", "searchAlias": "Antipasto del contadino affettati e formaggi misti con olive"},
+      {"id": "starters-2", "name": "Bresaola with rocket and Grana shavings", "price": "€ 9,00", "searchAlias": "Bresaola, rucola e grana a scaglie"},
+      {"id": "starters-3", "name": "Polenta, mushrooms and sopressa salami", "price": "€ 9,00", "searchAlias": "Polenta, funghi e sopressa"},
+      {"id": "starters-4", "name": "Prosciutto and Puglian burrata", "price": "€ 11,00", "searchAlias": "Prosciutto crudo e burrata pugliese"},
+      {"id": "starters-5", "name": "Buffalo mozzarella caprese", "price": "€ 10,00", "searchAlias": "Caprese di bufala"}
+    ]
+  },
+  "firstCourses": {
+    "it": [
+      {"id": "firstCourses-1", "name": "Bigoli all’anatra", "price": "€ 12,00"},
+      {"id": "firstCourses-2", "name": "Gnocchi fatti in casa", "price": "€ 10,00", "description": "ragù o pomodoro"},
+      {"id": "firstCourses-3", "name": "Risotto ai funghi", "price": "€ 14,00", "description": "(minimo due persone)"},
+      {"id": "firstCourses-4", "name": "Maccheroncini", "price": "€ 10,00", "description": "Radicchio, salsiccia, gorgonzola"},
+      {"id": "firstCourses-5", "name": "Maccheroncini", "price": "€ 11,00", "description": "al ragù di cinghiale"},
+      {"id": "firstCourses-6", "name": "Gnocchi con crema al tartufo e porcini", "price": "€ 11,00"}
+    ],
+    "en": [
+      {"id": "firstCourses-1", "name": "Bigoli with duck sauce", "price": "€ 12,00", "searchAlias": "Bigoli all’anatra"},
+      {"id": "firstCourses-2", "name": "Homemade gnocchi", "price": "€ 10,00", "description": "With meat ragù or tomato sauce", "searchAlias": "Gnocchi fatti in casa ragù o pomodoro"},
+      {"id": "firstCourses-3", "name": "Mushroom risotto", "price": "€ 14,00", "description": "Minimum two guests", "searchAlias": "Risotto ai funghi (minimo due persone)"},
+      {"id": "firstCourses-4", "name": "Maccheroncini", "price": "€ 10,00", "description": "Radicchio, sausage and Gorgonzola", "searchAlias": "Maccheroncini Radicchio, salsiccia, gorgonzola"},
+      {"id": "firstCourses-5", "name": "Maccheroncini", "price": "€ 11,00", "description": "With wild boar ragù", "searchAlias": "Maccheroncini al ragù di cinghiale"},
+      {"id": "firstCourses-6", "name": "Gnocchi with truffle cream and porcini", "price": "€ 11,00", "searchAlias": "Gnocchi con crema al tartufo e porcini"}
+    ]
+  },
+  "meatMains": {
+    "it": [
+      {"id": "meatMains-1", "name": "Grigliata di carne", "price": "€ 18,50"},
+      {"id": "meatMains-2", "name": "Tagliata di manzo", "price": "€ 17,00", "description": "all'aceto balsamico, alla rucola o al rosmarino"},
+      {"id": "meatMains-3", "name": "Bistecca di manzo alla griglia con polenta", "price": "€ 10,50"},
+      {"id": "meatMains-4", "name": "Petto di pollo alla griglia con polenta", "price": "€ 9,00"},
+      {"id": "meatMains-5", "name": "Braciola di maiale alla griglia con polenta", "price": "€ 9,00"},
+      {"id": "meatMains-6", "name": "Cotoletta alla milanese con patatine fritte", "price": "€ 12,00"},
+      {"id": "meatMains-7", "name": "Scaloppine di petto di pollo", "price": "€ 9,00", "description": "alle erbette aromatiche e limone"}
+    ],
+    "en": [
+      {"id": "meatMains-1", "name": "Mixed grilled meats", "price": "€ 18,50", "searchAlias": "Grigliata di carne"},
+      {"id": "meatMains-2", "name": "Sliced beef steak", "price": "€ 17,00", "description": "With balsamic vinegar, rocket or rosemary", "searchAlias": "Tagliata di manzo all'aceto balsamico, alla rucola o al rosmarino"},
+      {"id": "meatMains-3", "name": "Grilled beef steak with polenta", "price": "€ 10,50", "searchAlias": "Bistecca di manzo alla griglia con polenta"},
+      {"id": "meatMains-4", "name": "Grilled chicken breast with polenta", "price": "€ 9,00", "searchAlias": "Petto di pollo alla griglia con polenta"},
+      {"id": "meatMains-5", "name": "Grilled pork chop with polenta", "price": "€ 9,00", "searchAlias": "Braciola di maiale alla griglia con polenta"},
+      {"id": "meatMains-6", "name": "Milanese cutlet with fries", "price": "€ 12,00", "searchAlias": "Cotoletta alla milanese con patatine fritte"},
+      {"id": "meatMains-7", "name": "Chicken breast escalopes", "price": "€ 9,00", "description": "With herbs and lemon", "searchAlias": "Scaloppine di petto di pollo alle erbette aromatiche e limone"}
+    ]
+  },
+  "vegetarian": {
+    "it": [
+      {"id": "vegetarian-1", "name": "Grigliata vegetariana con tris di formaggi", "price": "€ 9,50"},
+      {"id": "vegetarian-2", "name": "Vegan Burger con verdurine spadellate", "price": "€ 9,50"}
+    ],
+    "en": [
+      {"id": "vegetarian-1", "name": "Vegetarian grill with three cheeses", "price": "€ 9,50", "searchAlias": "Grigliata vegetariana con tris di formaggi"},
+      {"id": "vegetarian-2", "name": "Vegan burger with sautéed vegetables", "price": "€ 9,50", "searchAlias": "Vegan Burger con verdurine spadellate"}
+    ]
+  },
+  "salads": {
+    "it": [
+      {"id": "salads-1", "name": "Romeo", "price": "€ 9,00", "description": "Insalata verde, rucola, pomodorini, carote, straccetti di pollo"},
+      {"id": "salads-2", "name": "Campestre", "price": "€ 9,00", "description": "Insalata verde, pomodoro, rucola, zucchine, peperoni, cipolla, fagioli"},
+      {"id": "salads-3", "name": "Parigina", "price": "€ 9,00", "description": "Insalata verde, tonno, pomodoro, patate lesse, cipolla, mais"},
+      {"id": "salads-4", "name": "Giulietta", "price": "€ 9,00", "description": "Insalata verde, rucola, surimi al sapore di granchio, gamberetti, tonno e carote"}
+    ],
+    "en": [
+      {"id": "salads-1", "name": "Romeo", "price": "€ 9,00", "description": "Green salad, rocket, cherry tomatoes, carrots and chicken strips", "searchAlias": "Romeo Insalata verde, rucola, pomodorini, carote, straccetti di pollo"},
+      {"id": "salads-2", "name": "Campestre", "price": "€ 9,00", "description": "Green salad, tomato, rocket, courgettes, peppers, onion and beans", "searchAlias": "Campestre Insalata verde, pomodoro, rucola, zucchine, peperoni, cipolla, fagioli"},
+      {"id": "salads-3", "name": "Parigina", "price": "€ 9,00", "description": "Green salad, tuna, tomato, boiled potatoes, onion and sweetcorn", "searchAlias": "Parigina Insalata verde, tonno, pomodoro, patate lesse, cipolla, mais"},
+      {"id": "salads-4", "name": "Giulietta", "price": "€ 9,00", "description": "Green salad, rocket, crab-flavoured surimi, shrimp, tuna and carrots", "searchAlias": "Giulietta Insalata verde, rucola, surimi al sapore di granchio, gamberetti, tonno e carote"}
+    ]
+  },
+  "sides": {
+    "it": [
+      {"id": "sides-1", "name": "Rivolgersi al personale di sala", "price": "€ 4,00"}
+    ],
+    "en": [
+      {"id": "sides-1", "name": "Ask our team for today’s sides", "price": "€ 4,00", "searchAlias": "Rivolgersi al personale di sala"}
+    ]
+  },
+  "children": {
+    "it": [
+      {"id": "children-1", "name": "Piatto baby n°1", "price": "€ 7,50", "description": "Crocchette di pollo e patatine fritte"},
+      {"id": "children-2", "name": "Piatto baby n°2", "price": "€ 7,50", "description": "Wurstel e patatine fritte"},
+      {"id": "children-3", "name": "Piatto baby n°3", "price": "€ 7,50", "description": "Hamburger e patatine fritte"},
+      {"id": "children-4", "name": "Piatto baby n°4", "price": "€ 8,50", "description": "fish chips (merluzzo con patate fritte)"},
+      {"id": "children-5", "name": "Piccolini Barilla", "price": "€ 5,00", "description": "al ragù o al pomodoro"}
+    ],
+    "en": [
+      {"id": "children-1", "name": "Kids’ plate no. 1", "price": "€ 7,50", "description": "Chicken nuggets and fries", "searchAlias": "Piatto baby n°1 Crocchette di pollo e patatine fritte"},
+      {"id": "children-2", "name": "Kids’ plate no. 2", "price": "€ 7,50", "description": "Frankfurter and fries", "searchAlias": "Piatto baby n°2 Wurstel e patatine fritte"},
+      {"id": "children-3", "name": "Kids’ plate no. 3", "price": "€ 7,50", "description": "Burger and fries", "searchAlias": "Piatto baby n°3 Hamburger e patatine fritte"},
+      {"id": "children-4", "name": "Kids’ plate no. 4", "price": "€ 8,50", "description": "Fish and chips with cod", "searchAlias": "Piatto baby n°4 fish chips (merluzzo con patate fritte)"},
+      {"id": "children-5", "name": "Barilla Piccolini pasta", "price": "€ 5,00", "description": "With meat ragù or tomato sauce", "searchAlias": "Piccolini Barilla al ragù o al pomodoro"}
+    ]
+  },
+  "snacks": {
+    "it": [
+      {"id": "snacks-1", "name": "Patatine fritte", "price": "€ 4,00"},
+      {"id": "snacks-2", "name": "Olive all'Ascolana", "price": "€ 4,00"},
+      {"id": "snacks-3", "name": "Crocchette di pollo", "price": "€ 4,00"},
+      {"id": "snacks-4", "name": "Mozzarelline impanate", "price": "€ 4,00"},
+      {"id": "snacks-5", "name": "Verdurine pastellate", "price": "€ 4,00"},
+      {"id": "snacks-6", "name": "Anelli di cipolla fritti", "price": "€ 4,00"},
+      {"id": "snacks-7", "name": "Crocchette di patate", "price": "€ 4,00"}
+    ],
+    "en": [
+      {"id": "snacks-1", "name": "Fries", "price": "€ 4,00", "searchAlias": "Patatine fritte"},
+      {"id": "snacks-2", "name": "Ascoli-style stuffed olives", "price": "€ 4,00", "searchAlias": "Olive all'Ascolana"},
+      {"id": "snacks-3", "name": "Chicken nuggets", "price": "€ 4,00", "searchAlias": "Crocchette di pollo"},
+      {"id": "snacks-4", "name": "Breaded mozzarella bites", "price": "€ 4,00", "searchAlias": "Mozzarelline impanate"},
+      {"id": "snacks-5", "name": "Battered vegetables", "price": "€ 4,00", "searchAlias": "Verdurine pastellate"},
+      {"id": "snacks-6", "name": "Fried onion rings", "price": "€ 4,00", "searchAlias": "Anelli di cipolla fritti"},
+      {"id": "snacks-7", "name": "Potato croquettes", "price": "€ 4,00", "searchAlias": "Crocchette di patate"}
+    ]
+  },
+  "extras": {
+    "it": [
+      {"id": "extras-1", "name": "Pizza senza glutine", "price": "+ € 3,00"},
+      {"id": "extras-2", "name": "Pizza Napoli", "price": "+ € 1,00"},
+      {"id": "extras-3", "name": "Pizza con farina integrale", "price": "+ € 1,50"},
+      {"id": "extras-4", "name": "Aggiunte a partire da", "price": "+ € 1,00"},
+      {"id": "extras-5", "name": "Coperto", "price": "+ € 2,50"},
+      {"id": "extras-6", "name": "Cartone per asporto", "price": "+ € 0,40"},
+      {"id": "extras-7", "name": "Servizio torta", "price": "+ € 10,00"},
+      {"id": "extras-8", "name": "Mezze porzioni di un piatto", "price": "- € 2,00"}
+    ],
+    "en": [
+      {"id": "extras-1", "name": "Gluten-free pizza base", "price": "+ € 3,00", "searchAlias": "Pizza senza glutine"},
+      {"id": "extras-2", "name": "Neapolitan-style pizza base", "price": "+ € 1,00", "searchAlias": "Pizza Napoli"},
+      {"id": "extras-3", "name": "Wholemeal pizza base", "price": "+ € 1,50", "searchAlias": "Pizza con farina integrale"},
+      {"id": "extras-4", "name": "Extra toppings from", "price": "+ € 1,00", "searchAlias": "Aggiunte a partire da"},
+      {"id": "extras-5", "name": "Cover charge", "price": "+ € 2,50", "searchAlias": "Coperto"},
+      {"id": "extras-6", "name": "Takeaway box", "price": "+ € 0,40", "searchAlias": "Cartone per asporto"},
+      {"id": "extras-7", "name": "Cake service", "price": "+ € 10,00", "searchAlias": "Servizio torta"},
+      {"id": "extras-8", "name": "Half portions", "price": "- € 2,00", "searchAlias": "Mezze porzioni di un piatto"}
+    ]
+  },
+  "classicPizzas": {
+    "it": [
+      {"id": "classicPizzas-1", "name": "Focaccia", "price": "€ 3,90", "description": "Olio extra vergine di oliva, rosmarino, sale"},
+      {"id": "classicPizzas-2", "name": "Margherita", "price": "€ 5,00", "description": "Pomodoro, mozzarella"},
+      {"id": "classicPizzas-3", "name": "Marinara", "price": "€ 5,00", "description": "Pomodoro, olio all’aglio, origano"},
+      {"id": "classicPizzas-4", "name": "Romana", "price": "€ 5,70", "description": "Pomodoro, mozzarella, acciughe"},
+      {"id": "classicPizzas-5", "name": "Wurstel", "price": "€ 5,70", "description": "Pomodoro, mozzarella, wurstel"},
+      {"id": "classicPizzas-6", "name": "Pugliese", "price": "€ 5,70", "description": "Pomodoro, mozzarella, cipolla"},
+      {"id": "classicPizzas-7", "name": "Patatosa", "price": "€ 6,80", "description": "Pomodoro, mozzarella, patate fritte"},
+      {"id": "classicPizzas-8", "name": "San Marzano", "price": "€ 6,50", "description": "Pomodoro, mozzarella, pomodorini, (basilico in stagione)"},
+      {"id": "classicPizzas-9", "name": "Salamino", "price": "€ 6,00", "description": "Pomodoro, mozzarella, salamino piccante"},
+      {"id": "classicPizzas-10", "name": "Ricotta e spinaci", "price": "€ 6,50", "description": "Pomodoro, mozzarella, ricotta, spinaci"},
+      {"id": "classicPizzas-11", "name": "Parmigiana", "price": "€ 6,80", "description": "Pomodoro, mozzarella, melanzane grigliate, grana in cottura"},
+      {"id": "classicPizzas-12", "name": "Napoletana", "price": "€ 6,80", "description": "Pomodoro, mozzarella, acciughe, capperi, olive"},
+      {"id": "classicPizzas-13", "name": "Capricciosa", "price": "€ 7,50", "description": "Pomodoro, mozzarella, prosciutto cotto, funghi, carciofi"},
+      {"id": "classicPizzas-14", "name": "Quattro stagioni", "price": "€ 8,00", "description": "Pomodoro, mozzarella, cotto, funghi, carciofi, salamino"},
+      {"id": "classicPizzas-15", "name": "Quattro formaggi", "price": "€ 7,90", "description": "Pomodoro, mozzarella, parmiggiano, emmental, gorgonzola"},
+      {"id": "classicPizzas-16", "name": "Rosemary", "price": "€ 7,00", "description": "Pomodoro, mozzarella, stracchino, rosmarino"},
+      {"id": "classicPizzas-17", "name": "Tonno e Cipolla", "price": "€ 7,30", "description": "Pomodoro, mozzarella, tonno, cipolla"},
+      {"id": "classicPizzas-18", "name": "Speck e gorgonzola", "price": "€ 7,90", "description": "Pomodoro, mozzarella, speck, gorgonzola"},
+      {"id": "classicPizzas-19", "name": "Speck e asparagi", "price": "€ 7,70", "description": "Pomodoro, mozzarella, speck, asparagi"}
+    ],
+    "en": [
+      {"id": "classicPizzas-1", "name": "Focaccia", "price": "€ 3,90", "description": "Extra-virgin olive oil, rosemary and salt", "searchAlias": "Focaccia Olio extra vergine di oliva, rosmarino, sale"},
+      {"id": "classicPizzas-2", "name": "Margherita", "price": "€ 5,00", "description": "Tomato and mozzarella", "searchAlias": "Margherita Pomodoro, mozzarella"},
+      {"id": "classicPizzas-3", "name": "Marinara", "price": "€ 5,00", "description": "Tomato, garlic oil and oregano", "searchAlias": "Marinara Pomodoro, olio all’aglio, origano"},
+      {"id": "classicPizzas-4", "name": "Romana", "price": "€ 5,70", "description": "Tomato, mozzarella and anchovies", "searchAlias": "Romana Pomodoro, mozzarella, acciughe"},
+      {"id": "classicPizzas-5", "name": "Wurstel", "price": "€ 5,70", "description": "Tomato, mozzarella and frankfurter", "searchAlias": "Wurstel Pomodoro, mozzarella, wurstel"},
+      {"id": "classicPizzas-6", "name": "Pugliese", "price": "€ 5,70", "description": "Tomato, mozzarella and onion", "searchAlias": "Pugliese Pomodoro, mozzarella, cipolla"},
+      {"id": "classicPizzas-7", "name": "Patatosa", "price": "€ 6,80", "description": "Tomato, mozzarella and fries", "searchAlias": "Patatosa Pomodoro, mozzarella, patate fritte"},
+      {"id": "classicPizzas-8", "name": "San Marzano", "price": "€ 6,50", "description": "Tomato, mozzarella, cherry tomatoes and basil in season", "searchAlias": "San Marzano Pomodoro, mozzarella, pomodorini, (basilico in stagione)"},
+      {"id": "classicPizzas-9", "name": "Salamino", "price": "€ 6,00", "description": "Tomato, mozzarella and spicy salami", "searchAlias": "Salamino Pomodoro, mozzarella, salamino piccante"},
+      {"id": "classicPizzas-10", "name": "Ricotta and spinach", "price": "€ 6,50", "description": "Tomato, mozzarella, ricotta and spinach", "searchAlias": "Ricotta e spinaci Pomodoro, mozzarella, ricotta, spinaci"},
+      {"id": "classicPizzas-11", "name": "Parmigiana", "price": "€ 6,80", "description": "Tomato, mozzarella, grilled aubergine and baked Grana", "searchAlias": "Parmigiana Pomodoro, mozzarella, melanzane grigliate, grana in cottura"},
+      {"id": "classicPizzas-12", "name": "Napoletana", "price": "€ 6,80", "description": "Tomato, mozzarella, anchovies, capers and olives", "searchAlias": "Napoletana Pomodoro, mozzarella, acciughe, capperi, olive"},
+      {"id": "classicPizzas-13", "name": "Capricciosa", "price": "€ 7,50", "description": "Tomato, mozzarella, cooked ham, mushrooms and artichokes", "searchAlias": "Capricciosa Pomodoro, mozzarella, prosciutto cotto, funghi, carciofi"},
+      {"id": "classicPizzas-14", "name": "Quattro stagioni", "price": "€ 8,00", "description": "Tomato, mozzarella, cooked ham, mushrooms, artichokes and salami", "searchAlias": "Quattro stagioni Pomodoro, mozzarella, cotto, funghi, carciofi, salamino"},
+      {"id": "classicPizzas-15", "name": "Quattro formaggi", "price": "€ 7,90", "description": "Tomato, mozzarella, Parmesan, Emmental and Gorgonzola", "searchAlias": "Quattro formaggi Pomodoro, mozzarella, parmiggiano, emmental, gorgonzola"},
+      {"id": "classicPizzas-16", "name": "Rosemary", "price": "€ 7,00", "description": "Tomato, mozzarella, stracchino and rosemary", "searchAlias": "Rosemary Pomodoro, mozzarella, stracchino, rosmarino"},
+      {"id": "classicPizzas-17", "name": "Tuna and onion", "price": "€ 7,30", "description": "Tomato, mozzarella, tuna and onion", "searchAlias": "Tonno e Cipolla Pomodoro, mozzarella, tonno, cipolla"},
+      {"id": "classicPizzas-18", "name": "Speck and Gorgonzola", "price": "€ 7,90", "description": "Tomato, mozzarella, speck and Gorgonzola", "searchAlias": "Speck e gorgonzola Pomodoro, mozzarella, speck, gorgonzola"},
+      {"id": "classicPizzas-19", "name": "Speck and asparagus", "price": "€ 7,70", "description": "Tomato, mozzarella, speck and asparagus", "searchAlias": "Speck e asparagi Pomodoro, mozzarella, speck, asparagi"}
+    ]
+  },
+  "specialityPizzas": {
+    "it": [
+      {"id": "specialityPizzas-1", "name": "Altoaltesino", "price": "€ 8,50", "description": "Pomodoro, mozzarella, funghi, salamino, gorgonzola, speck"},
+      {"id": "specialityPizzas-2", "name": "Altopiano", "price": "€ 8,00", "description": "Pomodoro, mozzarella, chiodini, asiago, pancetta nostrana"},
+      {"id": "specialityPizzas-3", "name": "Bufala", "price": "€ 8,30", "description": "Pomodoro, mozzarella, pomodorini, mozzarella di bufala a fine cottura, basilico di stagione"},
+      {"id": "specialityPizzas-4", "name": "Bresaola", "price": "€ 7,50", "description": "Pomodoro, mozzarella, bresaola, rucola, grana a scaglie"},
+      {"id": "specialityPizzas-5", "name": "Burradella", "price": "€ 9,50", "description": "Pomodoro, mozzarella, mortadella, granella di pistacchio, burrata pugliese, pesto di pistacchio"},
+      {"id": "specialityPizzas-6", "name": "Carbonara", "price": "€ 9,00", "description": "Pomodoro, mozzarella, pancetta affumicata, parmigiano reggiano, uovo, pepe"},
+      {"id": "specialityPizzas-7", "name": "Capuleti", "price": "€ 7,50", "description": "Pomodoro, mozzarella, funghi, ricotta, salamino piccante"},
+      {"id": "specialityPizzas-8", "name": "Caliente", "price": "€ 7,90", "description": "Pomodoro, mozzarella, tonno, acciughe, capperi, salamino"},
+      {"id": "specialityPizzas-9", "name": "Cheese", "price": "€ 8,50", "description": "Pomodoro, mozzarella, crema formaggi, porcini, pancetta affumicata"},
+      {"id": "specialityPizzas-10", "name": "Contadina", "price": "€ 7,00", "description": "Pomodoro, mozzarella, sopressa, cipolla, origano"},
+      {"id": "specialityPizzas-11", "name": "Fantasia", "price": "€ 8,00", "description": "Pomodoro, mozzarella, zucchine, salsiccia, gorgonzola, noci"},
+      {"id": "specialityPizzas-12", "name": "Frutti di mare", "price": "€ 11,50", "description": "Pomodoro, mozzarella, cozze, vongole, insalata di mare, gamberi (tutto spadellato al momento)"},
+      {"id": "specialityPizzas-13", "name": "Mistobosco", "price": "€ 8,00", "description": "Pomodoro, mozzarella, funghi trifolati, porcini, chiodini"},
+      {"id": "specialityPizzas-14", "name": "Montanara", "price": "€ 9,00", "description": "Pomodoro, mozzarella, friarelli, pancetta rotolo, ricotta affumicata, peperoni"},
+      {"id": "specialityPizzas-15", "name": "Messicana", "price": "€ 9,00", "description": "Pomodoro, mozzarella, tonno, cipolla, salamino, fagioli"},
+      {"id": "specialityPizzas-16", "name": "Popeye", "price": "€ 8,00", "description": "Pomodoro, mozzarella, spinaci, gorgonzola, pancetta affumicata"},
+      {"id": "specialityPizzas-17", "name": "Polentona", "price": "€ 9,50", "description": "Pomodoro, Mozzarella, sopressa, Asiago, funghi, Stick di polenta fritta"},
+      {"id": "specialityPizzas-18", "name": "Provolona", "price": "€ 7,20", "description": "Pomodoro, mozzarella, provola affumicata, speck"},
+      {"id": "specialityPizzas-19", "name": "Philadelphia", "price": "€ 7,50", "description": "Pomodoro, mozzarella, philadelphia, pomodorini, rucola"},
+      {"id": "specialityPizzas-20", "name": "Regina di mare", "price": "€ 12,50", "description": "Pomodoro, mozzarella, Insalata di mare, capasanta, scampi e code di Gambero"},
+      {"id": "specialityPizzas-21", "name": "Rubino", "price": "€ 7,30", "description": "Pomodoro, mozzarella, mascarpone, prosciutto crudo"},
+      {"id": "specialityPizzas-22", "name": "Royal", "price": "€ 8,00", "description": "Pomodoro, mozzarella, philadelfia, gamberetti, zucchine"},
+      {"id": "specialityPizzas-23", "name": "Siciliana", "price": "€ 7,50", "description": "Pomodoro, mozzarella, melanzane, salamino, ricotta salata"},
+      {"id": "specialityPizzas-24", "name": "Speciale", "price": "€ 10,50", "description": "Pomodoro, mozzarella, cotto, funghi, salamino, asparagi, salsiccia, peperoni, cipolla, gorgonzola, wurstel"},
+      {"id": "specialityPizzas-25", "name": "Tirolese", "price": "€ 7,80", "description": "Pomodoro, mozzarella, patate, rosmarino, cipolla, speck"},
+      {"id": "specialityPizzas-26", "name": "Norvegese", "price": "€ 8,50", "description": "Pomodoro, mozzarella, salmone, gamberetti, rucola"},
+      {"id": "specialityPizzas-27", "name": "Treviso", "price": "€ 8,50", "description": "Pomodoro, mozzarella, radicchio, salsiccia"},
+      {"id": "specialityPizzas-28", "name": "Vegetariana", "price": "€ 8,50", "description": "Pomodoro, mozzarella, zucchine grigliate, peperoni freschi, melanzane grigliate, spinaci, cipolla"},
+      {"id": "specialityPizzas-29", "name": "Zingara", "price": "€ 7,80", "description": "Pomodoro, mozzarella, funghi, salamino, peperoni, olive"},
+      {"id": "specialityPizzas-30", "name": "Vicentina", "price": "€ 8,30", "description": "Pomodoro, mozzarella, porcini, salsiccia, grana in cottura"}
+    ],
+    "en": [
+      {"id": "specialityPizzas-1", "name": "Altoaltesino", "price": "€ 8,50", "description": "Tomato, mozzarella, mushrooms, salami, Gorgonzola and speck", "searchAlias": "Altoaltesino Pomodoro, mozzarella, funghi, salamino, gorgonzola, speck"},
+      {"id": "specialityPizzas-2", "name": "Altopiano", "price": "€ 8,00", "description": "Tomato, mozzarella, honey mushrooms, Asiago and local pancetta", "searchAlias": "Altopiano Pomodoro, mozzarella, chiodini, asiago, pancetta nostrana"},
+      {"id": "specialityPizzas-3", "name": "Bufala", "price": "€ 8,30", "description": "Tomato, mozzarella, cherry tomatoes, buffalo mozzarella added after baking and seasonal basil", "searchAlias": "Bufala Pomodoro, mozzarella, pomodorini, mozzarella di bufala a fine cottura, basilico di stagione"},
+      {"id": "specialityPizzas-4", "name": "Bresaola", "price": "€ 7,50", "description": "Tomato, mozzarella, bresaola, rocket and Grana shavings", "searchAlias": "Bresaola Pomodoro, mozzarella, bresaola, rucola, grana a scaglie"},
+      {"id": "specialityPizzas-5", "name": "Burradella", "price": "€ 9,50", "description": "Tomato, mozzarella, mortadella, chopped pistachios, Puglian burrata and pistachio pesto", "searchAlias": "Burradella Pomodoro, mozzarella, mortadella, granella di pistacchio, burrata pugliese, pesto di pistacchio"},
+      {"id": "specialityPizzas-6", "name": "Carbonara", "price": "€ 9,00", "description": "Tomato, mozzarella, smoked pancetta, Parmigiano Reggiano, egg and pepper", "searchAlias": "Carbonara Pomodoro, mozzarella, pancetta affumicata, parmigiano reggiano, uovo, pepe"},
+      {"id": "specialityPizzas-7", "name": "Capuleti", "price": "€ 7,50", "description": "Tomato, mozzarella, mushrooms, ricotta and spicy salami", "searchAlias": "Capuleti Pomodoro, mozzarella, funghi, ricotta, salamino piccante"},
+      {"id": "specialityPizzas-8", "name": "Caliente", "price": "€ 7,90", "description": "Tomato, mozzarella, tuna, anchovies, capers and salami", "searchAlias": "Caliente Pomodoro, mozzarella, tonno, acciughe, capperi, salamino"},
+      {"id": "specialityPizzas-9", "name": "Cheese", "price": "€ 8,50", "description": "Tomato, mozzarella, cheese cream, porcini and smoked pancetta", "searchAlias": "Cheese Pomodoro, mozzarella, crema formaggi, porcini, pancetta affumicata"},
+      {"id": "specialityPizzas-10", "name": "Contadina", "price": "€ 7,00", "description": "Tomato, mozzarella, sopressa salami, onion and oregano", "searchAlias": "Contadina Pomodoro, mozzarella, sopressa, cipolla, origano"},
+      {"id": "specialityPizzas-11", "name": "Fantasia", "price": "€ 8,00", "description": "Tomato, mozzarella, courgettes, sausage, Gorgonzola and walnuts", "searchAlias": "Fantasia Pomodoro, mozzarella, zucchine, salsiccia, gorgonzola, noci"},
+      {"id": "specialityPizzas-12", "name": "Frutti di mare", "price": "€ 11,50", "description": "Tomato, mozzarella, mussels, clams, seafood salad and prawns, pan-cooked to order", "searchAlias": "Frutti di mare Pomodoro, mozzarella, cozze, vongole, insalata di mare, gamberi (tutto spadellato al momento)"},
+      {"id": "specialityPizzas-13", "name": "Mistobosco", "price": "€ 8,00", "description": "Tomato, mozzarella, sautéed mushrooms, porcini and honey mushrooms", "searchAlias": "Mistobosco Pomodoro, mozzarella, funghi trifolati, porcini, chiodini"},
+      {"id": "specialityPizzas-14", "name": "Montanara", "price": "€ 9,00", "description": "Tomato, mozzarella, broccoli rabe, rolled pancetta, smoked ricotta and peppers", "searchAlias": "Montanara Pomodoro, mozzarella, friarelli, pancetta rotolo, ricotta affumicata, peperoni"},
+      {"id": "specialityPizzas-15", "name": "Messicana", "price": "€ 9,00", "description": "Tomato, mozzarella, tuna, onion, salami and beans", "searchAlias": "Messicana Pomodoro, mozzarella, tonno, cipolla, salamino, fagioli"},
+      {"id": "specialityPizzas-16", "name": "Popeye", "price": "€ 8,00", "description": "Tomato, mozzarella, spinach, Gorgonzola and smoked pancetta", "searchAlias": "Popeye Pomodoro, mozzarella, spinaci, gorgonzola, pancetta affumicata"},
+      {"id": "specialityPizzas-17", "name": "Polentona", "price": "€ 9,50", "description": "Tomato, mozzarella, sopressa salami, Asiago, mushrooms and fried polenta sticks", "searchAlias": "Polentona Pomodoro, Mozzarella, sopressa, Asiago, funghi, Stick di polenta fritta"},
+      {"id": "specialityPizzas-18", "name": "Provolona", "price": "€ 7,20", "description": "Tomato, mozzarella, smoked provola and speck", "searchAlias": "Provolona Pomodoro, mozzarella, provola affumicata, speck"},
+      {"id": "specialityPizzas-19", "name": "Philadelphia", "price": "€ 7,50", "description": "Tomato, mozzarella, cream cheese, cherry tomatoes and rocket", "searchAlias": "Philadelphia Pomodoro, mozzarella, philadelphia, pomodorini, rucola"},
+      {"id": "specialityPizzas-20", "name": "Regina di mare", "price": "€ 12,50", "description": "Tomato, mozzarella, seafood salad, scallop, langoustines and prawn tails", "searchAlias": "Regina di mare Pomodoro, mozzarella, Insalata di mare, capasanta, scampi e code di Gambero"},
+      {"id": "specialityPizzas-21", "name": "Rubino", "price": "€ 7,30", "description": "Tomato, mozzarella, mascarpone and prosciutto", "searchAlias": "Rubino Pomodoro, mozzarella, mascarpone, prosciutto crudo"},
+      {"id": "specialityPizzas-22", "name": "Royal", "price": "€ 8,00", "description": "Tomato, mozzarella, cream cheese, shrimp and courgettes", "searchAlias": "Royal Pomodoro, mozzarella, philadelfia, gamberetti, zucchine"},
+      {"id": "specialityPizzas-23", "name": "Siciliana", "price": "€ 7,50", "description": "Tomato, mozzarella, aubergine, salami and salted ricotta", "searchAlias": "Siciliana Pomodoro, mozzarella, melanzane, salamino, ricotta salata"},
+      {"id": "specialityPizzas-24", "name": "Speciale", "price": "€ 10,50", "description": "Tomato, mozzarella, cooked ham, mushrooms, salami, asparagus, sausage, peppers, onion, Gorgonzola and frankfurter", "searchAlias": "Speciale Pomodoro, mozzarella, cotto, funghi, salamino, asparagi, salsiccia, peperoni, cipolla, gorgonzola, wurstel"},
+      {"id": "specialityPizzas-25", "name": "Tirolese", "price": "€ 7,80", "description": "Tomato, mozzarella, potatoes, rosemary, onion and speck", "searchAlias": "Tirolese Pomodoro, mozzarella, patate, rosmarino, cipolla, speck"},
+      {"id": "specialityPizzas-26", "name": "Norvegese", "price": "€ 8,50", "description": "Tomato, mozzarella, salmon, shrimp and rocket", "searchAlias": "Norvegese Pomodoro, mozzarella, salmone, gamberetti, rucola"},
+      {"id": "specialityPizzas-27", "name": "Treviso", "price": "€ 8,50", "description": "Tomato, mozzarella, radicchio and sausage", "searchAlias": "Treviso Pomodoro, mozzarella, radicchio, salsiccia"},
+      {"id": "specialityPizzas-28", "name": "Vegetariana", "price": "€ 8,50", "description": "Tomato, mozzarella, grilled courgettes, fresh peppers, grilled aubergine, spinach and onion", "searchAlias": "Vegetariana Pomodoro, mozzarella, zucchine grigliate, peperoni freschi, melanzane grigliate, spinaci, cipolla"},
+      {"id": "specialityPizzas-29", "name": "Zingara", "price": "€ 7,80", "description": "Tomato, mozzarella, mushrooms, salami, peppers and olives", "searchAlias": "Zingara Pomodoro, mozzarella, funghi, salamino, peperoni, olive"},
+      {"id": "specialityPizzas-30", "name": "Vicentina", "price": "€ 8,30", "description": "Tomato, mozzarella, porcini, sausage and baked Grana", "searchAlias": "Vicentina Pomodoro, mozzarella, porcini, salsiccia, grana in cottura"}
+    ]
+  },
+  "whitePizzas": {
+    "it": [
+      {"id": "whitePizzas-1", "name": "Nocina", "price": "€ 7,80", "description": "Mozzarella, noci, gorgonzola, prosciutto crudo"},
+      {"id": "whitePizzas-2", "name": "O fiore mio", "price": "€ 9,00", "description": "Mozzarella, Asiago, Friarelli, Peperoni, Salsiccia"},
+      {"id": "whitePizzas-3", "name": "Montecchi", "price": "€ 8,00", "description": "Crema tartufo, mozzarella, zucchine, mascarpone"},
+      {"id": "whitePizzas-4", "name": "Peppino", "price": "€ 9,00", "description": "Mozzarella, salmone, philadelphia, noci e semi di papavero"},
+      {"id": "whitePizzas-5", "name": "Tartufona", "price": "€ 7,50", "description": "Crema di tartufo, mozzarella, prosciutto crudo"},
+      {"id": "whitePizzas-6", "name": "Tre P", "price": "€ 8,50", "description": "Crema di tartufo, mozzarella, porcini, pomodorini, prosciutto crudo"},
+      {"id": "whitePizzas-7", "name": "Pistacchiosa", "price": "€ 11,00", "description": "Mozzarella, pomodorini, speck croccante, a fine cottura burrata pugliese, granella e pesto di pistacchio"},
+      {"id": "whitePizzas-8", "name": "Chef", "price": "€ 7,80", "description": "Mozzarella, crema ai formaggi, cipolla, salamino, grana"}
+    ],
+    "en": [
+      {"id": "whitePizzas-1", "name": "Nocina", "price": "€ 7,80", "description": "Mozzarella, walnuts, Gorgonzola and prosciutto", "searchAlias": "Nocina Mozzarella, noci, gorgonzola, prosciutto crudo"},
+      {"id": "whitePizzas-2", "name": "O fiore mio", "price": "€ 9,00", "description": "Mozzarella, Asiago, broccoli rabe, peppers and sausage", "searchAlias": "O fiore mio Mozzarella, Asiago, Friarelli, Peperoni, Salsiccia"},
+      {"id": "whitePizzas-3", "name": "Montecchi", "price": "€ 8,00", "description": "Truffle cream, mozzarella, courgettes and mascarpone", "searchAlias": "Montecchi Crema tartufo, mozzarella, zucchine, mascarpone"},
+      {"id": "whitePizzas-4", "name": "Peppino", "price": "€ 9,00", "description": "Mozzarella, salmon, cream cheese, walnuts and poppy seeds", "searchAlias": "Peppino Mozzarella, salmone, philadelphia, noci e semi di papavero"},
+      {"id": "whitePizzas-5", "name": "Tartufona", "price": "€ 7,50", "description": "Truffle cream, mozzarella and prosciutto", "searchAlias": "Tartufona Crema di tartufo, mozzarella, prosciutto crudo"},
+      {"id": "whitePizzas-6", "name": "Tre P", "price": "€ 8,50", "description": "Truffle cream, mozzarella, porcini, cherry tomatoes and prosciutto", "searchAlias": "Tre P Crema di tartufo, mozzarella, porcini, pomodorini, prosciutto crudo"},
+      {"id": "whitePizzas-7", "name": "Pistacchiosa", "price": "€ 11,00", "description": "Mozzarella, cherry tomatoes, crispy speck, Puglian burrata added after baking, chopped pistachios and pistachio pesto", "searchAlias": "Pistacchiosa Mozzarella, pomodorini, speck croccante, a fine cottura burrata pugliese, granella e pesto di pistacchio"},
+      {"id": "whitePizzas-8", "name": "Chef", "price": "€ 7,80", "description": "Mozzarella, cheese cream, onion, salami and Grana", "searchAlias": "Chef Mozzarella, crema ai formaggi, cipolla, salamino, grana"}
+    ]
+  }
+}

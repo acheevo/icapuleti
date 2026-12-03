@@ -1,0 +1,147 @@
+import DishList from './DishList';
+import { isEnglish } from '@/content/restaurant';
+
+export default function Menu() {
+  return (
+    <section className="menu-section" id="menu" aria-labelledby="menu-titolo">
+      <div className="menu-intro">
+        <div className="wrap">
+          <h2 id="menu-titolo" data-scroll-accent="">{isEnglish ? "The menu" : "Il menù"}</h2>
+        </div>
+      </div>
+      <div className="wrap menu-body">
+        <div className="menu-controls">
+          <form className="menu-search" role="search" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} hidden>
+            <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
+            <div className="menu-search-field">
+              <svg className="icon" aria-hidden="true"><use href="#search" /></svg>
+              <input id="menu-query" type="search" placeholder={isEnglish ? "A dish or ingredient" : "Un piatto o un ingrediente"} autoComplete="off" enterKeyHint="search" />
+              <button type="reset" hidden>{isEnglish ? "Clear" : "Cancella"}</button>
+            </div>
+            <p className="menu-search-status" role="status" aria-atomic="true" />
+          </form>
+          <div className="menu-tabs" role="tablist" aria-label={isEnglish ? "Choose a menu" : "Scegli il menù"} hidden>
+            <button type="button" id="tab-ristorante" role="tab" aria-controls="menu-ristorante" aria-selected="true">{isEnglish ? "Restaurant" : "Ristorante"}</button>
+            <button type="button" id="tab-pizzeria" role="tab" aria-controls="menu-pizzeria" aria-selected="false" tabIndex={-1}>{"Pizzeria"}</button>
+          </div>
+        </div>
+        <div className="menu-search-results" hidden />
+        <div className="menu-browser">
+          <div className="menu-columns">
+            <div className="menu-side">
+              <section className="menu-column" data-menu-search-group="" id="menu-ristorante" aria-labelledby="menu-ristorante-titolo">
+                <h3 id="menu-ristorante-titolo">{isEnglish ? "Restaurant" : "Il ristorante"}</h3>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Seafood" : "Specialità di pesce"}</summary>
+                  <div className="menu-category-content">
+                    <h4>{isEnglish ? "Seafood starters" : "Antipasti di pesce"}</h4>
+                    <DishList group="seafoodStarters" />
+                    <h4>{isEnglish ? "Seafood first courses" : "Primi piatti di pesce"}</h4>
+                    <DishList group="seafoodFirstCourses" />
+                    <h4>{isEnglish ? "Seafood mains" : "Secondi piatti di pesce"}</h4>
+                    <DishList group="seafoodMains" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Starters and meat dishes" : "Antipasti e specialità di carne"}</summary>
+                  <div className="menu-category-content">
+                    <h4>{isEnglish ? "Starters" : "Antipasti"}</h4>
+                    <DishList group="starters" />
+                    <h4>{isEnglish ? "Pasta and risotto" : "Primi piatti"}</h4>
+                    <DishList group="firstCourses" />
+                    <h4>{isEnglish ? "Meat mains" : "Secondi piatti di carne"}</h4>
+                    <DishList group="meatMains" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Vegetarian dishes, salads and sides" : "Piatti vegetariani, insalatone e contorni"}</summary>
+                  <div className="menu-category-content">
+                    <h4>{isEnglish ? "Vegetarian dishes" : "Piatti vegetariani"}</h4>
+                    <DishList group="vegetarian" />
+                    <h4>{isEnglish ? "Salads" : "Insalatone"}</h4>
+                    <DishList group="salads" />
+                    <h4>{isEnglish ? "Sides" : "Contorni"}</h4>
+                    <DishList group="sides" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "For children" : "Per i più piccoli"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="children" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Snacks" : "Stuzzicherie"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="snacks" />
+                  </div>
+                </details>
+              </section>
+              <div className="menu-notes" role="group" aria-label={isEnglish ? "Extras and allergens" : "Extra e allergeni"}>
+                <details className="menu-category" data-menu-search-group="">
+                  <summary>{isEnglish ? "Extras and supplements" : "Extra e supplementi"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="extras" />
+                    <p>{isEnglish ? "Removing an ingredient does not change the price. We may use frozen ingredients when fresh ones are unavailable." : "Togliere un ingrediente non cambia il prezzo. Quando i prodotti freschi non sono disponibili, possono essere usati prodotti surgelati o congelati."}</p>
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary id="allergeni">{isEnglish ? "Allergens" : "Allergeni"}</summary>
+                  <div className="menu-category-content">
+                    <p>{isEnglish ? "For dish-specific allergen information, " : "Per gli allergeni dei singoli piatti, "}<a href="tel:+390444490009">{isEnglish ? "call us" : "chiamaci"}</a>{isEnglish ? " or ask our team before ordering. You can also see the " : " o chiedi al personale prima di ordinare. Puoi consultare anche il "}<a href="/assets/menu-capuleti-2024.pdf" hrefLang={isEnglish ? "it" : undefined}>{isEnglish ? "original 2024 menu (Italian PDF)" : "menù originale del 2024 (PDF)"}</a>{"."}</p>
+                    <ol className="allergen-list">
+                      <li>{isEnglish ? "Cereals" : "Cereali"}</li>
+                      <li>{isEnglish ? "Crustaceans" : "Crostacei"}</li>
+                      <li>{isEnglish ? "Eggs" : "Uova"}</li>
+                      <li>{isEnglish ? "Fish" : "Pesce"}</li>
+                      <li>{isEnglish ? "Peanuts" : "Arachidi"}</li>
+                      <li>{isEnglish ? "Soya" : "Soia"}</li>
+                      <li>{isEnglish ? "Milk" : "Latte"}</li>
+                      <li>{isEnglish ? "Tree nuts" : "Frutta a guscio"}</li>
+                      <li>{isEnglish ? "Celery" : "Sedano"}</li>
+                      <li>{isEnglish ? "Mustard" : "Senape"}</li>
+                      <li>{isEnglish ? "Sesame seeds" : "Semi di sesamo"}</li>
+                      <li>{isEnglish ? "Sulphur dioxide and sulphites" : "Anidride solforosa e solfiti"}</li>
+                      <li>{isEnglish ? "Lupin" : "Lupini"}</li>
+                      <li>{isEnglish ? "Molluscs" : "Molluschi"}</li>
+                    </ol>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <div className="menu-side">
+              <section className="menu-column" data-menu-search-group="pizza pizze" id="menu-pizzeria" aria-labelledby="menu-pizzeria-titolo">
+                <h3 id="menu-pizzeria-titolo">{isEnglish ? "Pizzeria" : "La pizzeria"}</h3>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Classic pizzas" : "Pizze tradizionali"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="classicPizzas" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Speciality pizzas" : "Pizze speciali"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="specialityPizzas" />
+                  </div>
+                </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "White pizzas" : "Pizze bianche"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="whitePizzas" />
+                  </div>
+                </details>
+              </section>
+              <section className="daily-specials" aria-labelledby="daily-specials-title" hidden>
+                <h3 id="daily-specials-title">{isEnglish ? "Today’s specials" : "I piatti del giorno"}</h3>
+                <time className="daily-specials-date" />
+                <div className="daily-specials-board">
+                  <p className="daily-specials-text" />
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
