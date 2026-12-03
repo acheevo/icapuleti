@@ -27,6 +27,9 @@ The TypeScript range stays on 6.0 while typescript-eslint requires a compiler ve
 
 ## Where to make changes
 
+- `src/components/layout/` and `src/components/sections/` contain the bilingual restaurant markup. The shared React page serves Italian at `/` and English at `/en.html`. The public site uses `src/restaurant.css`; the Storybook catalog uses the template theme in `src/index.css`.
+- `src/content/menu.json` holds dish names, descriptions, prices, and English search aliases by menu category.
+- `public/assets/daily-specials.json` holds optional specials copy. Fill in the service date in Europe/Rome as `YYYY-MM-DD` and the Italian and optional English text.
 - `src/App.tsx` assembles the app from layout and section components.
 - `src/components/ui/` houses shared primitives such as `Button` and `Container`.
 - `src/index.css` defines Tailwind theme tokens, animations, and custom utilities.
