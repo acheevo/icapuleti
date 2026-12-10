@@ -24,6 +24,34 @@ This repository ships a React and TypeScript landing-page starter. Own a change 
 - For branding changes, verify the rendered name and page title. Check the fallback in `src/config/app.ts` and `index.html` alongside `VITE_APP_NAME` in `.env.example` and any Docker build arguments.
 - Review `git diff --check` and the final diff. Report what changed, the checks actually run, and any verification left open with its precise cause.
 
+## Ship it
+
+"Ship it" is standing approval to commit, push, open a pull request, and merge it into `main` once CI is green. Carry it through to the merge in one go.
+
+1. Finish the verification in the section above. On `main`, create a branch first. Commit the work for this change and push the branch to `origin`.
+2. Open the pull request against `main` with `gh pr create`. Reuse the open pull request when the branch already has one. Describe what changed and the checks actually run.
+3. Watch CI with `gh pr checks --watch --fail-fast`. Checks can take a moment to register after the push, so retry when none are reported yet. Both jobs in `.github/workflows/ci.yml` must pass.
+4. On green, merge with `gh pr merge --squash`, matching the existing history on `main`. Confirm the pull request state is `MERGED` and record the merge commit's full SHA.
+5. On a failing check, read the first failure with `gh run view --log-failed`, fix the cause, push, and watch again. Merge only on a fully green run. Stop and report when the failure is outside the change, the branch conflicts with `main`, or the merge is blocked by review.
+
+The approval covers this pull request and merge. After the merge, offer the Nimbus release below with its concrete inputs.
+
+## Release and deploy with Nimbus
+
+Nimbus builds every version and runs every deployment of this project. Load the `nimbus` skill (`.claude/skills/nimbus/SKILL.md`, `.agents/skills/nimbus/SKILL.md`) before any release work and drive the `nimbus` CLI in `--agent` mode. Reinstall the skill with `nimbus skill install` when it is missing, and use `nimbus --agent help GROUP COMMAND` for exact options. Leave version tags to `nimbus versions create`, which creates the Git tag itself.
+
+- The project is `icapuleti` on `https://nimbus.plus`, served at `https://icapuleti.projects.nimbus.plus`. Resolve its UUID with `nimbus --agent projects list --search icapuleti` and check access with `nimbus --agent auth status`. Sign-in happens in the user's own terminal.
+- Version tags follow `vMAJOR.MINOR.PATCH`. Pick the next tag after the highest across both `nimbus --agent versions list PROJECT` and `git ls-remote --tags origin`, since a tag can exist on GitHub without a Nimbus version.
+- Each Nimbus write needs the user's approval of the server, workspace, action, and inputs before `--yes`. State the tag, branch, and commit SHA for a build, and the version tag and UUID for a deployment.
+
+1. Build: `nimbus --agent versions create PROJECT --tag TAG --branch main --yes`, then `nimbus --agent versions wait PROJECT TAG --expect-commit SHA` using the merge commit's full SHA.
+2. Resolve the version UUID from `nimbus --agent versions get PROJECT TAG` once the build status is `success`.
+3. Deploy: `nimbus --agent deployments create PROJECT --version VERSION_UUID --receipt FILE --yes`, with a new receipt file in a scratch directory outside the repository. Follow it with `nimbus --agent deployments track FILE --wait`.
+4. Verify: `nimbus --agent deployments verify PROJECT --version VERSION_UUID`, then load the deployed URL and its `/health` endpoint and check the change is live.
+5. Exit code 6 means the outcome is unknown. Reconcile with version and deployment reads before any further write, and report what the evidence shows.
+
+Report the pull request URL, the merge commit, the version tag, the deployment ID, and the result of each check.
+
 ## Generate and verify UI with the component catalog
 
 1. Run `npm run storybook` and connect a local MCP client to
