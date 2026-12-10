@@ -13,16 +13,7 @@ export default function mount({ listen, onCleanup }) {
   }
 
   for (const { link, page } of languageLinks) {
-    const picker = link.closest('.language-switch');
-
-    listen(link, 'click', event => {
-      if (link.hasAttribute('aria-current')) {
-        event.preventDefault();
-        picker.open = false;
-        picker.querySelector('summary').focus();
-        return;
-      }
-
+    listen(link, 'click', () => {
       if (!link.closest('.mobile-actions')) return;
       const { top, bottom } = menuSection.getBoundingClientRect();
       const viewportCenter = window.innerHeight / 2;

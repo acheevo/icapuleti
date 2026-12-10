@@ -7,14 +7,14 @@ export default function CTA() {
         <div className="visit-copy">
           <h2 id="visita-titolo">{isEnglish ? "Come and see us" : "Vieni a trovarci"}</h2>
           <address><svg className="visit-icon" aria-hidden="true"><use href="#material-place" /></svg><span>{"Largo Vittorio Boschetti, 9"}<br />{"36075 Montecchio Maggiore (VI)"}</span></address>
-          <h3 className="hours-title" id="orari">{isEnglish ? "OUR OPENING HOURS" : "I NOSTRI ORARI"}</h3>
+          <h3 className="hours-title" id="orari">{isEnglish ? "Our opening hours" : "I nostri orari"}</h3>
           <dl className="hours" aria-labelledby="orari">
             <div>
-              <dt>{isEnglish ? "LUNCH (12:00 – 14:00)" : "PRANZO (12:00 – 14:00)"}</dt>
+              <dt>{isEnglish ? "Lunch (12:00 – 14:00)" : "Pranzo (12:00 – 14:00)"}</dt>
               <dd>{isEnglish ? "Every day except Saturday" : "Tutti i giorni tranne il sabato"}</dd>
             </div>
             <div>
-              <dt>{isEnglish ? "DINNER (18:00 – 23:00)" : "CENA (18:00 – 23:00)"}</dt>
+              <dt>{isEnglish ? "Dinner (18:00 – 23:00)" : "Cena (18:00 – 23:00)"}</dt>
               <dd>{isEnglish ? "Every day except Tuesday" : "Tutti i giorni tranne il martedì"}</dd>
             </div>
           </dl>
