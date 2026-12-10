@@ -23,7 +23,7 @@ function Workshop({ source }: { source: string }) {
         setRendered(draft)
       }}>
         <label htmlFor="ui-spec">UI specification</label>
-        <textarea id="ui-spec" className="rounded border border-slate-300 p-2 font-mono text-sm"
+        <textarea id="ui-spec" className="rounded-lg border border-gray-500 bg-gray-50 p-2 font-mono text-sm"
           rows={12} maxLength={12_000} value={draft} onChange={(event) => setDraft(event.target.value)} />
         <div><Button type="submit">Render preview</Button></div>
       </form>

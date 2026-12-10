@@ -1,0 +1,26 @@
+/* Brand typefaces, shared by the site (restaurant.css) and Storybook (index.css). */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/assets/bodoni-moda.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("/assets/bodoni-moda-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url("/assets/poppins-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url("/assets/poppins-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
