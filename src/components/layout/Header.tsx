@@ -1,6 +1,37 @@
 import { isEnglish } from '@/content/restaurant';
 import { APP_CONFIG } from '@/config/app';
 
+function LanguageFlag({ id }: { id: 'flag-it' | 'flag-en' }) {
+  return <svg className="language-flag" aria-hidden="true"><use href={`#${id}`} /></svg>;
+}
+
+function LanguageSwitch() {
+  const label = isEnglish ? "Language" : "Lingua";
+  const italian = <><LanguageFlag id="flag-it" /><span>{"Italiano"}</span></>;
+  const english = <><LanguageFlag id="flag-en" /><span>{"English"}</span></>;
+  return (
+    <details className="language-switch">
+      <summary title={label} aria-label={isEnglish ? "Language: English" : "Lingua: Italiano"}>
+        <LanguageFlag id={isEnglish ? "flag-en" : "flag-it"} />
+        <svg className="language-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      <div className="language-options" role="group" aria-label={label}>
+        {isEnglish ? (
+          <>
+            <a href="/" lang="it" hrefLang="it">{italian}</a>
+            <span className="language-current" lang="en" aria-current="true">{english}</span>
+          </>
+        ) : (
+          <>
+            <span className="language-current" lang="it" aria-current="true">{italian}</span>
+            <a href="/en.html" lang="en" hrefLang="en">{english}</a>
+          </>
+        )}
+      </div>
+    </details>
+  );
+}
+
 export default function Header() {
   return (
     <>
@@ -15,20 +46,14 @@ export default function Header() {
             <nav className="header-social" aria-label={isEnglish ? "Social and delivery" : "Social e consegna"}>
               <div className="header-social-links"><a href="https://www.facebook.com/icapuleti/" className="social-facebook" aria-label={isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-facebook" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-facebook" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}</span></span></a><a href="https://www.instagram.com/ristorantepizzeriaicapuleti/" className="social-instagram" aria-label={isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-instagram" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-instagram" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}</span></span></a><a href={isEnglish ? "https://deliveroo.it/en/menu/vicenza/montecchio-maggiore/i-capuleti" : "https://deliveroo.it/it/menu/vicenza/montecchio-maggiore/i-capuleti"} className="social-deliveroo" aria-label={isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-deliveroo" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-deliveroo" /></svg><span className="social-label-text">{isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}</span></span></a></div>
             </nav>
-            <details className="language-switch">
-              <summary aria-label={isEnglish ? "EN, English, change language" : "IT, italiano, cambia lingua"}><svg className="language-flag" aria-hidden="true"><use href={isEnglish ? "#flag-en" : "#flag-it"} /></svg><span>{isEnglish ? "EN" : "IT"}</span><span className="language-chevron" aria-hidden="true" /></summary>
-              <div className="language-options"><a href="/" lang="it" hrefLang="it" aria-current={isEnglish ? undefined : "true"}><svg className="language-flag" aria-hidden="true"><use href="#flag-it" /></svg><span>{"Italiano"}</span></a><a href="/en.html" lang="en" hrefLang="en" aria-current={isEnglish ? "true" : undefined}><svg className="language-flag" aria-hidden="true"><use href="#flag-en" /></svg><span>{"English"}</span></a></div>
-            </details>
+            <LanguageSwitch />
           </div>
         </div>
       </header>
       <nav className="mobile-actions" aria-label={isEnglish ? "Quick actions" : "Azioni rapide"}>
         <a href="#menu">{isEnglish ? "Menu" : "Menù"}</a>
         <a href={isEnglish ? "https://deliveroo.it/en/menu/vicenza/montecchio-maggiore/i-capuleti" : "https://deliveroo.it/it/menu/vicenza/montecchio-maggiore/i-capuleti"}>{"Deliveroo"}</a>
-        <details className="language-switch">
-          <summary aria-label={isEnglish ? "EN, English, change language" : "IT, italiano, cambia lingua"}><svg className="language-flag" aria-hidden="true"><use href={isEnglish ? "#flag-en" : "#flag-it"} /></svg><span>{isEnglish ? "EN" : "IT"}</span><span className="language-chevron" aria-hidden="true" /></summary>
-          <div className="language-options"><a href="/" lang="it" hrefLang="it" aria-current={isEnglish ? undefined : "true"}><svg className="language-flag" aria-hidden="true"><use href="#flag-it" /></svg><span>{"Italiano"}</span></a><a href="/en.html" lang="en" hrefLang="en" aria-current={isEnglish ? "true" : undefined}><svg className="language-flag" aria-hidden="true"><use href="#flag-en" /></svg><span>{"English"}</span></a></div>
-        </details>
+        <LanguageSwitch />
         <a href="tel:+390444490009" aria-label={isEnglish ? "Call to book" : "Chiama per prenotare"}>{isEnglish ? "Call" : "Chiama"}</a>
       </nav>
     </>
