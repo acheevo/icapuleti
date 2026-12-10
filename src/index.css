@@ -1,46 +1,51 @@
 @import "tailwindcss" source(none);
+@import "./fonts.css";
 
 @source "../index.html";
 @source ".";
 
 @theme {
-  --color-primary-50: #f0f9ff;
-  --color-primary-100: #e0f2fe;
-  --color-primary-200: #bae6fd;
-  --color-primary-300: #7dd3fc;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0ea5e9;
-  --color-primary-600: #0284c7;
-  --color-primary-700: #0369a1;
-  --color-primary-800: #075985;
-  --color-primary-900: #0c4a6e;
-  --color-primary-950: #082f49;
+  /* Mirrors the site tokens in src/restaurant.css so Storybook and generated UI match the live site. */
+  /* primary-600 = --brand, primary-700 = --brand-dark, primary-200 = --brand-tint */
+  --color-primary-50: #fbf4f6;
+  --color-primary-100: #f5e6ec;
+  --color-primary-200: #ebdde2;
+  --color-primary-300: #d7a9bc;
+  --color-primary-400: #bf6f8f;
+  --color-primary-500: #a3456b;
+  --color-primary-600: #8e3257;
+  --color-primary-700: #72284a;
+  --color-primary-800: #5e2140;
+  --color-primary-900: #4a1a33;
+  --color-primary-950: #2d0f1f;
 
-  --color-gray-50: #f8fafc;
-  --color-gray-100: #f1f5f9;
-  --color-gray-200: #e2e8f0;
-  --color-gray-300: #cbd5e1;
-  --color-gray-400: #94a3b8;
-  --color-gray-500: #64748b;
-  --color-gray-600: #475569;
-  --color-gray-700: #334155;
-  --color-gray-800: #1e293b;
-  --color-gray-900: #0f172a;
-  --color-gray-950: #020617;
+  /* Warm neutrals: 50 = --paper, 200 = --wash, 300 = --rule, 500 = --control-border, 600 = --muted, 950 = --ink */
+  --color-gray-50: #fcf8f3;
+  --color-gray-100: #f5f0ea;
+  --color-gray-200: #eae3db;
+  --color-gray-300: #c8beb4;
+  --color-gray-400: #a1968b;
+  --color-gray-500: #756c63;
+  --color-gray-600: #504c45;
+  --color-gray-700: #3c3833;
+  --color-gray-800: #282521;
+  --color-gray-900: #171512;
+  --color-gray-950: #090c08;
 
-  --color-accent-50: #fdf4ff;
-  --color-accent-100: #fae8ff;
-  --color-accent-200: #f5d0fe;
-  --color-accent-300: #f0abfc;
-  --color-accent-400: #e879f9;
-  --color-accent-500: #d946ef;
-  --color-accent-600: #c026d3;
-  --color-accent-700: #a21caf;
-  --color-accent-800: #86198f;
-  --color-accent-900: #701a75;
+  /* Accent follows the rating-star gold (accent-600 = --star). */
+  --color-accent-50: #fbf5e9;
+  --color-accent-100: #f5e6c8;
+  --color-accent-200: #ebcd94;
+  --color-accent-300: #dcae5c;
+  --color-accent-400: #c88e33;
+  --color-accent-500: #a8711b;
+  --color-accent-600: #8c570f;
+  --color-accent-700: #70450c;
+  --color-accent-800: #56350b;
+  --color-accent-900: #3f2709;
 
-  --font-sans: Inter, system-ui, sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: Poppins, system-ui, sans-serif;
+  --font-display: "Bodoni Moda", Georgia, serif;
 
   --animate-fade-in: fade-in 0.5s ease-in-out;
   --animate-slide-up: slide-up 0.5s ease-out;
@@ -50,9 +55,9 @@
   --animate-pulse-slow: pulse 3s ease-in-out infinite;
   --animate-gradient-x: gradient-x 15s ease infinite;
 
-  --shadow-glow: 0 0 20px rgb(59 130 246 / 15%);
-  --shadow-glow-lg: 0 0 40px rgb(59 130 246 / 20%);
-  --inset-shadow-glow: inset 0 0 20px rgb(59 130 246 / 10%);
+  --shadow-glow: 0 0 20px rgb(142 50 87 / 15%);
+  --shadow-glow-lg: 0 0 40px rgb(142 50 87 / 20%);
+  --inset-shadow-glow: inset 0 0 20px rgb(142 50 87 / 10%);
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -91,7 +96,7 @@
   }
 
   body {
-    @apply bg-white text-gray-900 antialiased;
+    @apply bg-gray-50 text-gray-950 antialiased;
   }
 
   /* Custom scrollbar */
@@ -114,21 +119,21 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+    @apply bg-primary-600 hover:bg-primary-700 text-gray-50 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
   }
 
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+    @apply bg-gray-200 hover:bg-gray-300 text-gray-950 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
   }
 
   /* Glass morphism effect */
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20;
+    @apply bg-gray-50/80 backdrop-blur-md border border-gray-50/20;
   }
 
   /* Gradient text */
   .gradient-text {
-    @apply bg-linear-to-r/srgb from-primary-600 to-accent-600 bg-clip-text text-transparent;
+    @apply bg-linear-to-r/srgb from-primary-600 to-primary-800 bg-clip-text text-transparent;
   }
 }
 
