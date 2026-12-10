@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Header, Footer, Hero, Features, CTA } from '@/components';
+import { Header, Footer, Hero, Features, Instagram, CTA } from '@/components';
 import SiteIcons from '@/components/layout/SiteIcons';
 import { restaurant } from '@/content/restaurant';
 import { enhanceRestaurant } from '@/lib/restaurant/index.js';
@@ -20,6 +20,7 @@ function App() {
       <main id="contenuto" tabIndex={-1}>
         <Hero />
         <Features />
+        <Instagram />
         <CTA />
       </main>
       <Footer />

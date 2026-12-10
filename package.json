@@ -13,7 +13,8 @@
     "storybook": "storybook dev --host 127.0.0.1 --port 6006 --ci",
     "build:storybook": "storybook build --disable-telemetry",
     "test:stories": "vitest run --project storybook",
-    "ui:prompt": "node --input-type=module -e \"import { generationPrompt } from './src/generative/catalog.ts'; console.log(generationPrompt())\""
+    "ui:prompt": "node --input-type=module -e \"import { generationPrompt } from './src/generative/catalog.ts'; console.log(generationPrompt())\"",
+    "instagram:sync": "node scripts/sync-instagram.mjs"
   },
   "dependencies": {
     "@json-render/core": "^0.23.2",
