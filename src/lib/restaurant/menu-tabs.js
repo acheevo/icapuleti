@@ -82,6 +82,12 @@ export default function mount({ listen, onCleanup }) {
     }
   }
 
+  // A repeated link to the same fragment won't fire hashchange.
+  listen(document.getElementById('menu'), 'click', event => {
+    if (event.target.closest('.allergen-codes')) {
+      document.getElementById('allergeni').parentElement.open = true;
+    }
+  });
   listen(window, 'hashchange', openLinkedAllergens);
   openLinkedAllergens();
   onCleanup(() => restaurantSide.append(menuNotes));

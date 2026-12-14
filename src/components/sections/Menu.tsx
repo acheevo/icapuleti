@@ -1,3 +1,7 @@
+import AllergenToggle from './AllergenToggle';
+import { AllergenCodes, AllergenKey } from './AllergenCodes';
+import allergens from '@/content/allergens.json';
+import Drinks from './Drinks';
 import DishList from './DishList';
 import { isEnglish } from '@/content/restaurant';
 
@@ -12,10 +16,13 @@ export default function Menu() {
       <div className="wrap menu-body">
         <div className="menu-controls">
           <form className="menu-search" role="search" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} hidden>
-            <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
+            <div className="menu-search-heading">
+              <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
+              <AllergenToggle />
+            </div>
             <div className="menu-search-field">
               <svg className="icon" aria-hidden="true"><use href="#search" /></svg>
-              <input id="menu-query" type="search" placeholder={isEnglish ? "A dish or ingredient" : "Un piatto o un ingrediente"} autoComplete="off" enterKeyHint="search" />
+              <input id="menu-query" type="search" placeholder={isEnglish ? "E.g. pizza, beer, lemon" : "Es. pizza, birra, limone"} autoComplete="off" enterKeyHint="search" />
               <button type="reset" hidden>{isEnglish ? "Clear" : "Cancella"}</button>
             </div>
             <p className="menu-search-status" role="status" aria-atomic="true" />
@@ -23,6 +30,7 @@ export default function Menu() {
           <div className="menu-tabs" role="tablist" aria-label={isEnglish ? "Choose a menu" : "Scegli il menù"} hidden>
             <button type="button" id="tab-ristorante" role="tab" aria-controls="menu-ristorante" aria-selected="true">{isEnglish ? "Restaurant" : "Ristorante"}</button>
             <button type="button" id="tab-pizzeria" role="tab" aria-controls="menu-pizzeria" aria-selected="false" tabIndex={-1}>{"Pizzeria"}</button>
+            <button type="button" id="tab-bevande" role="tab" aria-controls="menu-bevande" aria-selected="false" tabIndex={-1}>{isEnglish ? "Drinks" : "Bevande"}</button>
           </div>
         </div>
         <div className="menu-search-results" hidden />
@@ -71,7 +79,7 @@ export default function Menu() {
                   </div>
                 </details>
                 <details className="menu-category">
-                  <summary>{isEnglish ? "Snacks" : "Stuzzicherie"}</summary>
+                  <summary><span><span data-category-name="">{isEnglish ? "Snacks" : "Stuzzicherie"}</span><AllergenCodes codes={allergens.categories.snacks} /></span></summary>
                   <div className="menu-category-content">
                     <DishList group="snacks" />
                   </div>
@@ -88,23 +96,9 @@ export default function Menu() {
                 <details className="menu-category">
                   <summary id="allergeni">{isEnglish ? "Allergens" : "Allergeni"}</summary>
                   <div className="menu-category-content">
-                    <p>{isEnglish ? "For dish-specific allergen information, " : "Per gli allergeni dei singoli piatti, "}<a href="tel:+390444490009">{isEnglish ? "call us" : "chiamaci"}</a>{isEnglish ? " or ask our team before ordering. You can also see the " : " o chiedi al personale prima di ordinare. Puoi consultare anche il "}<a href="/assets/menu-capuleti-2024.pdf" hrefLang={isEnglish ? "it" : undefined}>{isEnglish ? "original 2024 menu (Italian PDF)" : "menù originale del 2024 (PDF)"}</a>{"."}</p>
-                    <ol className="allergen-list">
-                      <li>{isEnglish ? "Cereals" : "Cereali"}</li>
-                      <li>{isEnglish ? "Crustaceans" : "Crostacei"}</li>
-                      <li>{isEnglish ? "Eggs" : "Uova"}</li>
-                      <li>{isEnglish ? "Fish" : "Pesce"}</li>
-                      <li>{isEnglish ? "Peanuts" : "Arachidi"}</li>
-                      <li>{isEnglish ? "Soya" : "Soia"}</li>
-                      <li>{isEnglish ? "Milk" : "Latte"}</li>
-                      <li>{isEnglish ? "Tree nuts" : "Frutta a guscio"}</li>
-                      <li>{isEnglish ? "Celery" : "Sedano"}</li>
-                      <li>{isEnglish ? "Mustard" : "Senape"}</li>
-                      <li>{isEnglish ? "Sesame seeds" : "Semi di sesamo"}</li>
-                      <li>{isEnglish ? "Sulphur dioxide and sulphites" : "Anidride solforosa e solfiti"}</li>
-                      <li>{isEnglish ? "Lupin" : "Lupini"}</li>
-                      <li>{isEnglish ? "Molluscs" : "Molluschi"}</li>
-                    </ol>
+                    <p>{isEnglish ? "The icons and numbers beside menu items refer to the list below. Drinks are not labelled. Items without numbers may still contain allergens." : "Le icone e i numeri accanto alle voci del menù rimandano all’elenco qui sotto. Le bevande non riportano codici. Anche le voci senza numeri possono contenere allergeni."}</p>
+                    <p>{isEnglish ? "For dish-specific allergen information, " : "Per gli allergeni dei singoli piatti, "}<a href="tel:+390444490009">{isEnglish ? "call us" : "chiamaci"}</a>{isEnglish ? " or ask our team before ordering." : " o chiedi al personale prima di ordinare."}</p>
+                    <AllergenKey />
                   </div>
                 </details>
               </div>
@@ -130,7 +124,15 @@ export default function Menu() {
                     <DishList group="whitePizzas" />
                   </div>
                 </details>
+                <details className="menu-category">
+                  <summary>{isEnglish ? "Calzones" : "I nostri calzoni"}</summary>
+                  <div className="menu-category-content">
+                    <DishList group="calzones" />
+                    <p>{isEnglish ? "Topped with tomato sauce and Parmigiano Reggiano while baking." : "All’esterno, in cottura, salsa di pomodoro e parmigiano reggiano."}</p>
+                  </div>
+                </details>
               </section>
+              <Drinks />
               <section className="daily-specials" aria-labelledby="daily-specials-title" hidden>
                 <h3 id="daily-specials-title">{isEnglish ? "Today’s specials" : "I piatti del giorno"}</h3>
                 <time className="daily-specials-date" />

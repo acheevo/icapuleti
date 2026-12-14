@@ -2,7 +2,7 @@ export default function mount({ listen }) {
   const searchForm = document.querySelector('.menu-search');
   const searchControls = searchForm.parentElement;
   const queryField = searchForm.querySelector('input');
-  const clearSearch = searchForm.querySelector('button');
+  const clearSearch = searchForm.querySelector('button[type="reset"]');
   const searchStatus = searchForm.querySelector('[role="status"]');
   const searchResults = document.querySelector('.menu-search-results');
   const menuBrowser = document.querySelector('.menu-browser');
@@ -21,9 +21,9 @@ export default function mount({ listen }) {
       const description = row.querySelector('.dish-description');
       const subcategory = row.parentElement.previousElementSibling;
       const category = subcategory?.matches('h4') ? subcategory : row.closest('details').querySelector('summary');
-      const descriptionText = Array.from(description.children, child => child.textContent).join(' ');
-      const terms = [descriptionText, description.dataset.searchAlias,
-        category.textContent, panel.dataset.menuSearchGroup];
+      const descriptionText = Array.from(description.querySelectorAll(':scope > strong, :scope > span'), child => child.textContent).join(' ');
+      const terms = [descriptionText, description.dataset.searchAlias, category.dataset.searchAlias,
+        (category.querySelector('[data-category-name]') ?? category).textContent, panel.dataset.menuSearchGroup];
       return { row, text: normalizeSearch(terms.join(' ')) };
     }),
   }));

@@ -20,9 +20,10 @@ export default function mount({ listen, onCleanup }) {
       if (top > viewportCenter || bottom < viewportCenter) return;
 
       const selectedTab = menuSection.querySelector('.menu-tabs [aria-selected="true"]');
-      const browsingPizzeria = selectedTab?.getAttribute('aria-controls') === 'menu-pizzeria'
+      const panel = selectedTab?.getAttribute('aria-controls');
+      const browsingPanel = panel && panel !== 'menu-ristorante'
         && menuSection.querySelector('.menu-search-results').hidden;
-      link.setAttribute('href', page + (browsingPizzeria ? '#menu-pizzeria' : '#menu'));
+      link.setAttribute('href', page + (browsingPanel ? '#' + panel : '#menu'));
     });
   }
 
