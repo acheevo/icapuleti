@@ -619,7 +619,52 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
 }
 .menu-body { padding-block: var(--heading-gap) var(--section-space); }
 .menu-search { max-width: 35rem; margin-bottom: 1.5rem; }
-.menu-search label { display: block; margin-bottom: .4rem; font-size: var(--text-sm); font-weight: 500; }
+.menu-search-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .5rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.allergen-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.allergen-toggle > span {
+  width: 2.5rem;
+  padding: 3px;
+  border-radius: 2rem;
+  background: var(--control-border);
+}
+.allergen-toggle > span::before {
+  content: "";
+  display: block;
+  width: 1.125rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--on-action);
+}
+.allergen-toggle[aria-checked="true"] > span { background: var(--heading); }
+.allergen-toggle[aria-checked="true"] > span::before { margin-left: auto; }
+.allergen-toggle:focus-visible { outline: 2px solid var(--heading); outline-offset: 2px; }
+.menu-body:has(.allergen-toggle[aria-checked="false"]) .allergen-codes { display: none; }
+@media (max-width: 360px) {
+  .menu-search-heading { font-size: var(--text-xs); }
+}
+@media (forced-colors: active) {
+  .allergen-toggle > span { outline: 1px solid ButtonText; }
+  .allergen-toggle > span::before { background: ButtonText; forced-color-adjust: none; }
+}
 .menu-search-field {
   display: flex;
   align-items: center;
@@ -672,7 +717,7 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   border-radius: var(--ui-radius);
   background: var(--tabs-track);
 }
-.menu-tabs { margin-bottom: 1rem; }
+.menu-tabs { grid-template-columns: repeat(3, auto); margin-bottom: 1rem; }
 .menu-tabs[hidden], .menu-body:has(.menu-search-results:not([hidden])) .menu-tabs { display: none; }
 .menu-tabs button, .food-gallery-tabs button {
   min-height: 2.75rem;
@@ -684,6 +729,7 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   font: 500 var(--text-md)/1.35 var(--sans);
   cursor: pointer;
 }
+.menu-tabs button { padding-inline: .25rem; }
 .menu-tabs button:hover, .food-gallery-tabs button:hover { text-decoration: underline; text-underline-offset: .22em; }
 .menu-tabs button[aria-selected="true"], .food-gallery-tabs button[aria-selected="true"] { background: var(--action); color: var(--on-action); }
 .menu-tabs button:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
@@ -692,6 +738,7 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 6vw, 6rem);
 }
+.menu-column:not([hidden]) + .menu-column { margin-top: 2rem; }
 .menu-column > h3, .daily-specials > h3 { font-size: var(--display-3); }
 .menu-column > h3 { margin-bottom: .7rem; }
 .menu-browser.is-searching :is(.menu-column, .daily-specials) { display: none; }
@@ -733,6 +780,28 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
 .dishes li + li { border-top: 1px solid var(--rule); }
 .dish-description strong { font-weight: 500; }
 .dish-description > span { display: block; margin-top: .18rem; color: var(--muted); font-size: var(--text-sm); }
+.allergen-icon {
+  width: 1.125rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background: url("/assets/allergen-icons.png") no-repeat;
+}
+.allergen-codes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: .2rem .25rem;
+  padding: .18rem .25rem;
+  vertical-align: middle;
+  font: 600 8px/1.2 var(--sans);
+  color: var(--action);
+  text-decoration: none;
+  border-radius: .35rem;
+}
+.allergen-badge { display: flex; gap: 1px; align-items: flex-start; }
+.allergen-codes:hover { background: var(--wash); }
+.allergen-codes:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .dish-price {
   align-self: start;
   color: var(--heading);
@@ -743,12 +812,21 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   text-align: right;
   white-space: nowrap;
 }
+.wine-price { display: grid; gap: .25rem; }
+.wine-price small { font: 400 .8rem/1.3 var(--sans); color: var(--muted); }
+@media (max-width: 480px) {
+  .dishes li:has(.wine-price) { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .wine-price { display: flex; flex-wrap: wrap; gap: .25rem 1rem; text-align: left; }
+}
 .menu-notes { margin-top: 0; }
 .menu-browser:not(.is-searching) .menu-notes > .menu-category:first-child { border-top: 0; }
 .menu-notes p, .allergen-list { font-size: var(--text-sm); color: var(--muted); }
 .menu-notes .dishes + p { margin-top: .75rem; }
-.allergen-list { columns: 2; column-gap: 1.8rem; padding-left: 1.3rem; }
-.allergen-list li { break-inside: avoid; }
+.allergen-list { columns: 12rem 2; column-gap: 2rem; padding-left: 1.5rem; margin-top: 1rem; }
+.allergen-list li { break-inside: avoid; padding-block: .3rem; }
+.allergen-list li::marker { color: var(--ink); font-weight: 500; }
+.allergen-list li > span { display: inline-flex; align-items: center; gap: .5rem; vertical-align: middle; }
+.allergen-list .allergen-icon { width: 1.875rem; }
 .daily-specials { margin-top: clamp(1.9rem, 2.4vw, 2.4rem); }
 .daily-specials-date {
   display: block;
@@ -1024,7 +1102,7 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   }
   .menu-controls:not(:has(.menu-search[hidden])) { padding-top: .375rem; }
   .menu-search { max-width: none; margin-bottom: .75rem; }
-  .menu-column, .menu-browser summary, .menu-notes summary { scroll-margin-top: 10rem; }
+  .menu-column, .menu-browser summary, .menu-notes summary { scroll-margin-top: 11rem; }
   .masthead-inner { min-height: 5rem; display: flex; flex-wrap: wrap; justify-content: space-between; }
   .header-actions { margin-inline-start: auto; }
   .header-actions .language-switch, .nav { display: none; }
@@ -1263,7 +1341,7 @@ section[id], #orari { scroll-margin-top: 1.5rem; }
   font-weight: 500;
 }
 .insta-badge .icon { width: .9rem; height: .9rem; fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
-.insta-date {
+.visually-hidden, .insta-date {
   position: absolute;
   width: 1px;
   height: 1px;
