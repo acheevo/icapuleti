@@ -4,9 +4,9 @@ export default function Reviews() {
   return (
     <section className="reviews" id="recensioni" aria-labelledby="reviews-title">
       <div className="wrap">
-        <h2 id="reviews-title">{isEnglish ? "Google reviews" : "Recensioni su Google"}</h2>
+        <h2 id="reviews-title" data-scroll-reveal="heading">{isEnglish ? "Google reviews" : "Recensioni su Google"}</h2>
         <div className="reviews-inner">
-          <div className="reviews-copy">
+          <div className="reviews-copy" data-scroll-reveal="content">
             <div className="review-source"><svg className="google-mark" aria-hidden="true"><use href="#google-mark" /></svg><span>{"Google Maps"}</span></div>
             <div className="review-aggregate">
               <strong aria-hidden="true">{isEnglish ? "4.2" : "4,2"}</strong>
@@ -18,7 +18,7 @@ export default function Reviews() {
             <p className="review-snapshot">{isEnglish ? "The 10 newest Google reviews as of " : "Le 10 recensioni Google più recenti al "}<time dateTime="2026-11-29">{isEnglish ? "29 November 2026" : "29 novembre 2026"}</time>{isEnglish ? ". Written comments are summarised." : ". I commenti sono riassunti."}</p>
             <a className="text-link" href="https://www.google.com/maps/place/I+Capuleti+di+Innamorato+Giuseppe/@45.5054698,11.406078,17z/data=!3m1!4b1!4m6!3m5!1s0x477f37c24755e1b5:0xc2faad54557f5c9f!8m2!3d45.5054698!4d11.406078!16s%2Fg%2F1vwlmzz2">{isEnglish ? "Read reviews on Google Maps " : "Leggi le recensioni su Google Maps "}<svg className="icon" aria-hidden="true"><use href="#external" /></svg></a>
           </div>
-          <div className="review-carousel" data-carousel-label={isEnglish ? "carousel" : "carosello"} data-slide-label={isEnglish ? "review" : "recensione"} data-separator={isEnglish ? "of" : "di"}>
+          <div className="review-carousel" data-scroll-reveal="content" data-carousel-label={isEnglish ? "carousel" : "carosello"} data-slide-label={isEnglish ? "review" : "recensione"} data-separator={isEnglish ? "of" : "di"}>
             <div className="review-controls" role="group" aria-label={isEnglish ? "Review controls" : "Comandi delle recensioni"} hidden>
               <button className="review-play" type="button" data-play={isEnglish ? "Start rotation" : "Avvia scorrimento"} data-pause={isEnglish ? "Pause rotation" : "Ferma scorrimento"}><svg className="icon review-play-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg><svg className="icon review-pause-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" /></svg><span className="review-play-label">{isEnglish ? "Start rotation" : "Avvia scorrimento"}</span></button>
               <div className="review-steps">

@@ -1,8 +1,6 @@
 export default function mount({ clearTimeout, setTimeout, listen, requestAnimationFrame, observe, onCleanup }) {
   for (const gallery of document.querySelectorAll('.food-gallery')) {
     const controls = gallery.querySelector('.food-gallery-controls');
-    const rotation = gallery.querySelector('.food-gallery-rotation');
-    const rotationLabel = rotation.querySelector('span');
     const count = gallery.querySelector('.food-gallery-count');
     const stepButtons = Array.from(controls.querySelectorAll('[data-step]'));
     const stage = gallery.querySelector('.food-gallery-stage');
@@ -36,8 +34,6 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
         ? !gallery.querySelector(':focus-visible')
         : autoRotate);
       clearTimeout(timer);
-      rotation.hidden = motion.matches;
-      rotationLabel.textContent = autoRotate ? rotation.dataset.pause : rotation.dataset.play;
       photos.setAttribute('aria-live', rotating ? 'off' : 'polite');
 
       if (rotating && inView && !hovered && !document.hidden && !transition && !swipe) {
@@ -147,7 +143,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       });
 
       const set = sets[index];
-      for (const button of [rotation, ...stepButtons]) button.setAttribute('aria-controls', set.photos.id);
+      for (const button of stepButtons) button.setAttribute('aria-controls', set.photos.id);
       updateCount(set);
       prepareNearby(set);
       if (set !== previous) animateChange(previous.slides[previous.index], set.slides[set.index]);
@@ -188,10 +184,6 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       event.preventDefault();
       selectSet(target);
       tabs[target].focus();
-    });
-    listen(rotation, 'click', () => {
-      autoRotate = !autoRotate;
-      syncRotation();
     });
     stepButtons.forEach(button => {
       listen(button, 'click', () => move(Number(button.dataset.step)));

@@ -10,11 +10,11 @@ export default function Menu() {
     <section className="menu-section" id="menu" aria-labelledby="menu-titolo">
       <div className="menu-intro">
         <div className="wrap">
-          <h2 id="menu-titolo" data-scroll-accent="">{isEnglish ? "The menu" : "Il menù"}</h2>
+          <h2 id="menu-titolo" data-scroll-reveal="heading">{isEnglish ? "The menu" : "Il menù"}</h2>
         </div>
       </div>
       <div className="wrap menu-body">
-        <div className="menu-controls">
+        <div className="menu-controls" data-scroll-reveal="content">
           <form className="menu-search" role="search" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} hidden>
             <div className="menu-search-heading">
               <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
@@ -34,7 +34,7 @@ export default function Menu() {
           </div>
         </div>
         <div className="menu-search-results" hidden />
-        <div className="menu-browser">
+        <div className="menu-browser" data-scroll-reveal="content">
           <div className="menu-columns">
             <div className="menu-side">
               <section className="menu-column" data-menu-search-group="" id="menu-ristorante" aria-labelledby="menu-ristorante-titolo">

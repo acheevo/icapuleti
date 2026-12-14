@@ -1,6 +1,6 @@
 export default function mount({ listen, onCleanup }) {
-  const languageSwitches = document.querySelectorAll('.language-switch');
-  const languageLinks = Array.from(document.querySelectorAll('.language-options a'), link => ({
+  const disclosures = document.querySelectorAll('.language-switch');
+  const languageLinks = Array.from(document.querySelectorAll('.language-options a, .mobile-language'), link => ({
     link,
     page: link.getAttribute('href'),
   }));
@@ -14,7 +14,7 @@ export default function mount({ listen, onCleanup }) {
 
   for (const { link, page } of languageLinks) {
     listen(link, 'click', () => {
-      if (!link.closest('.mobile-actions')) return;
+      if (!link.matches('.mobile-language')) return;
       const { top, bottom } = menuSection.getBoundingClientRect();
       const viewportCenter = window.innerHeight / 2;
       if (top > viewportCenter || bottom < viewportCenter) return;
@@ -27,7 +27,10 @@ export default function mount({ listen, onCleanup }) {
     });
   }
 
-  for (const picker of languageSwitches) {
+  for (const picker of disclosures) {
+    listen(picker, 'click', event => {
+      if (event.target.closest('a')) picker.open = false;
+    });
     listen(picker, 'keydown', event => {
       if (event.key !== 'Escape' || !picker.open) return;
       event.preventDefault();
@@ -36,17 +39,17 @@ export default function mount({ listen, onCleanup }) {
     });
   }
 
-  function closeLanguageSwitchesOutside(event) {
-    for (const picker of languageSwitches) {
+  function closeOutside(event) {
+    for (const picker of disclosures) {
       if (picker.open && !picker.contains(event.target)) picker.open = false;
     }
   }
 
-  listen(document, 'click', closeLanguageSwitchesOutside);
-  listen(document, 'focusin', closeLanguageSwitchesOutside);
+  listen(document, 'click', closeOutside);
+  listen(document, 'focusin', closeOutside);
   listen(window, 'hashchange', updateLanguageLinks);
   listen(window, 'pageshow', () => {
-    for (const picker of languageSwitches) picker.open = false;
+    for (const picker of disclosures) picker.open = false;
     updateLanguageLinks();
   });
   updateLanguageLinks();

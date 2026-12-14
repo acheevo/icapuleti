@@ -1,25 +1,42 @@
+import Lenis from 'lenis';
+
 export default function mount({ observe, listen, requestAnimationFrame, onCleanup }) {
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const smoothDesktop = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+  let lenis;
+
+  function syncScrolling() {
+    lenis?.destroy();
+    lenis = smoothDesktop.matches ? new Lenis({ autoRaf: true, lerp: 0.1 }) : null;
+  }
+
+  syncScrolling();
+  listen(smoothDesktop, 'change', syncScrolling);
+  // Let clicks and keyboard navigation interrupt wheel inertia.
+  listen(document, 'pointerdown', () => lenis?.reset());
+  listen(document, 'keydown', () => lenis?.reset());
+  onCleanup(() => lenis?.destroy());
+
+  if ('IntersectionObserver' in window) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const inView = observe(IntersectionObserver, entries => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         inView.unobserve(target);
-
-        if (target.hasAttribute('data-scroll-photo')) {
-          target.animate?.(
-            [{ clipPath: 'inset(1.8% round var(--photo-radius))' }, { clipPath: 'inset(0% round var(--photo-radius))' }],
-            { duration: 520, easing: 'cubic-bezier(.2, .65, .35, 1)' },
-          );
-        } else {
-          target.classList.add('accent-in-view');
-        }
+        target.classList.remove('reveal-pending');
+        if (!reducedMotion.matches) target.classList.add('is-revealed');
       }
-    }, { threshold: 0.12 });
+    });
 
-    document.querySelectorAll('[data-scroll-photo], [data-scroll-accent]').forEach(element => inView.observe(element));
+    const targets = document.querySelectorAll('[data-scroll-reveal]');
+    targets.forEach(target => {
+      target.classList.add('reveal-pending');
+      inView.observe(target);
+    });
+    onCleanup(() => targets.forEach(target => target.classList.remove('reveal-pending', 'is-revealed')));
   }
 
   const masthead = document.querySelector('.masthead');
+  const mobileMenu = masthead.querySelector('.mobile-menu');
   const scrollRoot = document.scrollingElement;
   let mastheadHeight;
   let mastheadFrame;
@@ -33,11 +50,12 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
 
   function setMastheadHidden(hidden) {
     document.documentElement.toggleAttribute('data-masthead-hidden', hidden);
-    if (hidden) masthead.querySelector('.language-switch[open]')?.removeAttribute('open');
+    if (hidden) masthead.querySelectorAll('details[open]').forEach(picker => { picker.open = false; });
   }
 
   function measureMasthead() {
-    mastheadHeight = masthead.offsetHeight;
+    // Anchor offsets use the header height after the navigation closes.
+    mastheadHeight = masthead.offsetHeight - mobileMenu.offsetHeight;
     document.documentElement.style.setProperty('--masthead-height', mastheadHeight + 'px');
     if (readScrollPosition() < mastheadHeight) setMastheadHidden(false);
   }
@@ -54,9 +72,10 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
     mastheadFrame = requestAnimationFrame(() => {
       mastheadFrame = undefined;
       const scroll = readScrollPosition();
+      updateBackToTop();
       if (scroll < mastheadHeight || scroll < previousScroll) {
         setMastheadHidden(false);
-      } else if (scroll > previousScroll && !masthead.querySelector(':focus-visible')) {
+      } else if (scroll > previousScroll && !masthead.hasAttribute('data-menu-open') && !masthead.querySelector(':focus-visible')) {
         setMastheadHidden(true);
       }
       previousScroll = scroll;
@@ -72,19 +91,21 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
   const backToTop = document.querySelector('.back-to-top');
   const heroOpening = document.querySelector('.opening');
 
+  const about = document.getElementById('chi-siamo');
+  const mobile = window.matchMedia('(max-width: 760px)');
+
   function updateBackToTop() {
-    backToTop.hidden = heroOpening.getBoundingClientRect().bottom > 0;
+    backToTop.hidden = mobile.matches
+      ? about.getBoundingClientRect().top >= window.innerHeight
+      : heroOpening.getBoundingClientRect().bottom > 0;
   }
 
   updateBackToTop();
   backToTop.classList.add('is-floating');
 
-  if ('IntersectionObserver' in window) {
-    const heroObserver = observe(IntersectionObserver, updateBackToTop);
-    heroObserver.observe(heroOpening);
-  } else {
-    listen(window, 'scroll', updateBackToTop, { passive: true });
-    listen(window, 'resize', updateBackToTop);
+  listen(window, 'resize', updateBackToTop);
+  if ('ResizeObserver' in window) {
+    observe(ResizeObserver, updateBackToTop).observe(document.body);
   }
 
   listen(backToTop, 'click', event => {
