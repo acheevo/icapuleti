@@ -15,7 +15,6 @@ export default function Hero() {
       <div className="hero-backdrop">
         <img src="/assets/oven-poster.webp?v=2cba2c41" alt="" width={720} height={900} fetchPriority="high" />
         <video className="hero-video" aria-hidden="true" data-src="/assets/oven-hero.mp4" muted playsInline loop preload="none" tabIndex={-1} />
-        <button className="hero-video-toggle" type="button" hidden aria-label={isEnglish ? "Play video" : "Riproduci video"} data-play={isEnglish ? "Play video" : "Riproduci video"} data-pause={isEnglish ? "Pause video" : "Metti in pausa il video"}><span className="hero-video-icon" aria-hidden="true" /></button>
       </div>
     </div>
   );

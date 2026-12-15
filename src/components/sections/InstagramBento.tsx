@@ -51,7 +51,7 @@ export default function InstagramBento({ posts, english }: InstagramBentoProps) 
   return (
     <section className="insta" id="instagram" aria-labelledby="insta-title">
       <div className="wrap insta-inner">
-        <ul className="insta-grid" role="list">
+        <ul className="insta-grid" data-scroll-reveal="heading" role="list">
           <li className="insta-intro">
             <p className="insta-handle">
               <svg className="brand-icon" aria-hidden="true"><use href="#brand-instagram" /></svg>

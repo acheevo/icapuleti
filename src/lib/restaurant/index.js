@@ -6,14 +6,21 @@ import headerSocial from './header-social.js';
 import scrollMotion from './scroll-motion.js';
 import heroVideo from './hero-video.js';
 import foodGalleries from './food-galleries.js';
-import reviewCarousel from './review-carousel.js';
 
 const behaviors = [
   menuTabs, menuSearch, dailySpecials, languageSwitch, headerSocial,
-  scrollMotion, heroVideo, foodGalleries, reviewCarousel,
+  scrollMotion, heroVideo, foodGalleries,
 ];
 
 export function enhanceRestaurant() {
+  return mountBehaviors(behaviors);
+}
+
+export function enhanceFoodGalleries() {
+  return mountBehaviors([foodGalleries]);
+}
+
+function mountBehaviors(modules) {
   const controller = new AbortController();
   const observers = [];
   const timeouts = new Set();
@@ -83,7 +90,7 @@ export function enhanceRestaurant() {
   }
 
   try {
-    behaviors.forEach(mount => mount(resources));
+    modules.forEach(mount => mount(resources));
   } catch (error) {
     stop();
     throw error;

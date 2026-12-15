@@ -1,3 +1,5 @@
+import MobileDetails from '@/components/ui/MobileDetails';
+import GalleryArrow from '@/components/ui/GalleryArrow';
 import { isEnglish } from '@/content/restaurant';
 
 export default function Kitchen() {
@@ -5,12 +7,22 @@ export default function Kitchen() {
     <section className="kitchen-section" id="cucina" aria-labelledby="cucina-titolo">
       <div className="wrap kitchen">
         <div className="kitchen-copy">
-          <h2 id="cucina-titolo">{isEnglish ? "From our kitchen" : "La nostra cucina"}</h2>
-          <p>{isEnglish ? "Start with a margherita, a plate of pasta, or Vicenza-style cod. To finish, ask us what desserts we’ve made today." : "Una margherita, un piatto di pasta o il baccalà alla vicentina. E per finire, chiedici quali dolci abbiamo fatto in casa oggi."}</p>
-          <div className="kitchen-links"><a className="text-link" href="tel:+390444490009">{isEnglish ? "Call for takeaway" : "Chiama per l’asporto"}</a><a className="text-link" href="#chi-siamo">{isEnglish ? "About us" : "Chi siamo"}</a></div>
-          <p className="social-links">{isEnglish ? "More photos on " : "Altre foto su "}<span className="social-link-items"><a href="https://www.instagram.com/ristorantepizzeriaicapuleti/">{"Instagram"}</a>{" "}<span aria-hidden="true">{"·"}</span>{" "}<a href="https://www.facebook.com/icapuleti/photos/">{"Facebook"}</a></span></p>
+          <h2 id="cucina-titolo" data-scroll-reveal="heading">{isEnglish ? "From our kitchen" : "La nostra cucina"}</h2>
+          <div className="kitchen-text" data-scroll-reveal="content">
+            <p>{isEnglish
+              ? "A margherita, a plate of pasta or baccalà alla vicentina. We cook with the seasons, choosing ingredients each day for simple, honest dishes that let the flavours speak for themselves. Autumn brings salt cod, summer brings vegetables from the garden. We give our dough all the time it needs to rest, so the pizza comes out light and easy to digest. In the kitchen, we prepare traditional favourites with care. We want you to feel at home with every course."
+              : "Una margherita, un piatto di pasta o il baccalà alla vicentina. La nostra cucina segue il ritmo delle stagioni: ingredienti scelti ogni giorno, piatti semplici e sinceri, dove il sapore parla da solo. In autunno arriva il baccalà, in estate le verdure dell'orto. La pizza esce leggera e digeribile, con un impasto che riposa quanto serve; la cucina propone i classici della tradizione, preparati con cura. Ogni portata è pensata per farti stare bene a tavola."}</p>
+            <MobileDetails id="kitchen-details">
+              <p>{isEnglish
+                ? "From Monday to Friday, our set lunch lets you eat well and head back to work happy. You’ll also find wines and beers chosen to go with each course."
+                : "A pranzo, dal lunedì al venerdì, c'è il menù fisso: si mangia bene e si torna al lavoro contenti. In carta trovi anche vini e birre scelti per accompagnare ogni portata."}</p>
+              <p>{isEnglish
+                ? "And to finish? Ask your waiter what’s for dessert today. Our special changes often, so let us tempt you and end dinner on a sweet note."
+                : "E per finire? Chiedici quali dolci ci sono oggi: il dolce del giorno cambia spesso, chiedilo al cameriere e lasciati tentare. Chiudi la cena in dolcezza."}</p>
+            </MobileDetails>
+          </div>
         </div>
-        <div className="food-gallery" role="region" aria-label={isEnglish ? "I Capuleti photos" : "Foto dei Capuleti"} data-carousel={isEnglish ? "carousel" : "carosello"} data-photo-label={isEnglish ? "photo" : "foto"} data-separator={isEnglish ? "of" : "di"}>
+        <div className="food-gallery" data-scroll-reveal="media" role="region" aria-label={isEnglish ? "I Capuleti photos" : "Foto dei Capuleti"} data-carousel={isEnglish ? "carousel" : "carosello"} data-photo-label={isEnglish ? "photo" : "foto"} data-separator={isEnglish ? "of" : "di"}>
           <div className="food-gallery-tabs" role="tablist" aria-label={isEnglish ? "Photo category" : "Tipo di foto"} hidden>
             <button id="gallery-tab-pizza" type="button" role="tab" aria-controls="pizza-gallery" aria-selected="true">{"Pizza"}</button>
             <button id="gallery-tab-dishes" type="button" role="tab" aria-controls="dishes-gallery" aria-selected="false" tabIndex={-1}>{isEnglish ? "Cuisine" : "Cucina"}</button>
@@ -83,15 +95,14 @@ export default function Kitchen() {
                 </div>
               </div>
             </section>
-          </div>
-          <div className="food-gallery-controls" hidden>
-            <button type="button" className="food-gallery-rotation" data-play={isEnglish ? "Start slideshow" : "Avvia scorrimento"} data-pause={isEnglish ? "Pause slideshow" : "Metti in pausa"} aria-controls="pizza-gallery-photos"><span>{isEnglish ? "Pause slideshow" : "Metti in pausa"}</span></button>
-            <div className="food-gallery-steps">
-              <button type="button" data-step="-1" aria-label={isEnglish ? "Previous photo" : "Foto precedente"} aria-controls="pizza-gallery-photos"><svg className="icon" aria-hidden="true"><use href="#review-arrow" /></svg></button>
-              <span className="food-gallery-count" aria-hidden="true">{"1 / 6"}</span>
-              <button type="button" data-step="1" aria-label={isEnglish ? "Next photo" : "Foto successiva"} aria-controls="pizza-gallery-photos"><svg className="icon" aria-hidden="true"><use href="#review-arrow" /></svg></button>
+            <div className="gallery-steps" hidden>
+              <button type="button" data-step="-1" aria-label={isEnglish ? "Previous photo" : "Foto precedente"} aria-controls="pizza-gallery-photos"><GalleryArrow /></button>
+              <button type="button" data-step="1" aria-label={isEnglish ? "Next photo" : "Foto successiva"} aria-controls="pizza-gallery-photos"><GalleryArrow /></button>
             </div>
           </div>
+          <div className="food-gallery-thumbnails" role="group" aria-label={isEnglish ? "Choose a photo" : "Scegli una foto"} />
+          <div className="thumbnail-pages" data-label={isEnglish ? "Thumbnail page" : "Pagina miniature"} />
+          <div className="pagination-dots" aria-hidden="true" />
         </div>
       </div>
     </section>
