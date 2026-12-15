@@ -1,4 +1,6 @@
-export default function mount({ clearTimeout, setTimeout, listen, requestAnimationFrame, observe, onCleanup }) {
+import { motionButton } from './motion-button.js';
+
+export default function mount({ clearTimeout, setTimeout, listen, observe, onCleanup }) {
   for (const gallery of document.querySelectorAll('.food-gallery')) {
     const controls = gallery.querySelector('.gallery-steps');
     const dots = gallery.querySelector('.pagination-dots');
@@ -17,7 +19,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       return { panel, photos, slides: Array.from(photos.children), index: 0 };
     });
     let activeIndex = 0;
-    let autoRotate = !motion.matches;
+    const rotation = motionButton(gallery, 'gallery', listen, syncRotation);
     let inView = !('IntersectionObserver' in window);
     let hovered = false;
     let timer;
@@ -34,9 +36,8 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
 
     function syncRotation() {
       const { panel, photos } = sets[activeIndex];
-      const rotating = !motion.matches && (mobile.matches
-        ? !gallery.querySelector(':focus-visible')
-        : autoRotate);
+      rotation.render(!motion.matches);
+      const rotating = !motion.matches && rotation.enabled;
       clearTimeout(timer);
       photos.setAttribute('aria-live', rotating ? 'off' : 'polite');
 
@@ -291,12 +292,12 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
     }
 
     function pause() {
-      autoRotate = false;
+      rotation.stop();
       syncRotation();
     }
 
     function move(direction, offset) {
-      if (!mobile.matches) autoRotate = false;
+      rotation.stop();
       step(direction, offset);
       syncRotation();
     }
@@ -359,14 +360,10 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       listen(button, 'click', () => move(Number(button.dataset.step)));
     });
     listen(gallery, 'focusin', event => {
-      if (mobile.matches) syncRotation();
-      else if (event.target.matches(':focus-visible')) pause();
-    });
-    listen(gallery, 'focusout', () => {
-      if (mobile.matches) requestAnimationFrame(syncRotation);
+      if (event.target.matches(':focus-visible')) pause();
     });
     listen(gallery, 'keydown', event => {
-      if (event.defaultPrevented || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      if (event.target === rotation.button || event.defaultPrevented || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
       if (thumbnails.contains(event.target)) thumbnails.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });

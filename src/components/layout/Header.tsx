@@ -53,16 +53,18 @@ export default function Header() {
 
   useEffect(() => {
     if (!open) return;
-    const mobile = window.matchMedia('(max-width: 760px)');
     const close = () => setOpen(false);
     const closeOutside = (event: Event) => {
       if (event.target instanceof Element && !event.target.closest('.masthead')) close();
     };
-    mobile.addEventListener('change', close);
+    const visibility = new ResizeObserver(() => {
+      if (!trigger.current?.getClientRects().length) close();
+    });
+    if (trigger.current) visibility.observe(trigger.current);
     document.addEventListener('click', closeOutside);
     document.addEventListener('focusin', closeOutside);
     return () => {
-      mobile.removeEventListener('change', close);
+      visibility.disconnect();
       document.removeEventListener('click', closeOutside);
       document.removeEventListener('focusin', closeOutside);
     };
@@ -94,7 +96,7 @@ export default function Header() {
           <SectionLinks />
         </nav>
         <div className="header-actions">
-          <nav className="header-social" aria-label={isEnglish ? "Social and delivery" : "Social e consegna"}>
+          <nav className="header-social" aria-label={isEnglish ? "Social and delivery shortcuts" : "Link rapidi ai social e alla consegna"}>
             <div className="header-social-links"><a href={facebook} className="social-facebook" aria-label={isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-facebook" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-facebook" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Facebook" : "Seguici su Facebook"}</span></span></a><a href={INSTAGRAM_PROFILE_URL} className="social-instagram" aria-label={isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-instagram" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-instagram" /></svg><span className="social-label-text">{isEnglish ? "Follow us on Instagram" : "Seguici su Instagram"}</span></span></a><a href={deliveroo} className="social-deliveroo" aria-label={isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}><span className="social-icon" aria-hidden="true"><svg className="brand-icon"><use href="#brand-deliveroo" /></svg></span><span className="social-label" aria-hidden="true"><svg className="brand-icon social-label-icon"><use href="#brand-deliveroo" /></svg><span className="social-label-text">{isEnglish ? "Order on Deliveroo" : "Ordina su Deliveroo"}</span></span></a></div>
           </nav>
           <LanguageSwitch />

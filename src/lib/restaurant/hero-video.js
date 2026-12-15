@@ -1,3 +1,5 @@
+import { motionButton } from './motion-button.js';
+
 export default function mount({ listen, observe, onCleanup }) {
   const heroVideo = document.querySelector('.hero-video');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5,18 +7,23 @@ export default function mount({ listen, observe, onCleanup }) {
 
   let heroInView = !('IntersectionObserver' in window);
   let heroVideoFailed = false;
+  const playback = motionButton(heroVideo.closest('.opening'), 'hero', listen, syncHeroVideo);
 
   function syncHeroVideo() {
     const motionAllowed = !reducedMotion.matches && !connection?.saveData;
 
     if (!motionAllowed) heroVideo.classList.remove('is-ready');
-    if (!motionAllowed || heroVideoFailed || !heroInView || document.hidden) {
+    playback.render(motionAllowed && !heroVideoFailed);
+    if (!playback.enabled || !motionAllowed || heroVideoFailed || !heroInView || document.hidden) {
       heroVideo.pause();
       return;
     }
 
     if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
-    heroVideo.play().catch(() => {
+    heroVideo.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      playback.stop();
+      playback.render(!heroVideoFailed);
       if (heroVideo.paused) heroVideo.classList.remove('is-ready');
     });
   }
@@ -26,6 +33,7 @@ export default function mount({ listen, observe, onCleanup }) {
   });
   listen(heroVideo, 'error', () => {
     heroVideoFailed = true;
+    playback.render(false);
     heroVideo.classList.remove('is-ready');
   });
 

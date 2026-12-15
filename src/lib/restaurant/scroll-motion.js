@@ -38,6 +38,9 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
   const masthead = document.querySelector('.masthead');
   const mobileMenu = masthead.querySelector('.mobile-menu');
   const scrollRoot = document.scrollingElement;
+  const controls = document.querySelector('.menu-controls');
+  const menu = document.getElementById('menu');
+  const booking = document.querySelector('.booking-call');
   let mastheadHeight;
   let mastheadFrame;
 
@@ -56,23 +59,32 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
   function measureMasthead() {
     // Anchor offsets use the header height after the navigation closes.
     mastheadHeight = masthead.offsetHeight - mobileMenu.offsetHeight;
-    document.documentElement.style.setProperty('--masthead-height', mastheadHeight + 'px');
+    const viewport = window.visualViewport?.height ?? window.innerHeight;
+    const compact = mastheadHeight > viewport * .4;
+    masthead.toggleAttribute('data-static', compact);
+    document.documentElement.style.setProperty('--masthead-height', (compact ? 0 : mastheadHeight) + 'px');
+    // Keep at least half the viewport available for results, even with a virtual keyboard.
+    controls.toggleAttribute('data-static', mastheadHeight + controls.offsetHeight > viewport / 2);
+    const sticky = getComputedStyle(controls).position === 'sticky';
+    menu.style.setProperty('--menu-sticky-height', (sticky ? controls.offsetHeight : 0) + 'px');
     if (readScrollPosition() < mastheadHeight) setMastheadHidden(false);
   }
 
   measureMasthead();
   if ('ResizeObserver' in window) {
-    observe(ResizeObserver, measureMasthead).observe(masthead);
-  } else {
-    listen(window, 'resize', measureMasthead);
+    const sizes = observe(ResizeObserver, measureMasthead);
+    sizes.observe(masthead);
+    sizes.observe(controls);
   }
+  listen(window, 'resize', measureMasthead);
+  listen(window.visualViewport, 'resize', measureMasthead);
 
   listen(window, 'scroll', () => {
     if (mastheadFrame !== undefined) return;
     mastheadFrame = requestAnimationFrame(() => {
       mastheadFrame = undefined;
       const scroll = readScrollPosition();
-      updateBackToTop();
+      updateFloatingActions();
       if (scroll < mastheadHeight || scroll < previousScroll) {
         setMastheadHidden(false);
       } else if (scroll > previousScroll && !masthead.hasAttribute('data-menu-open') && !masthead.querySelector(':focus-visible')) {
@@ -94,18 +106,19 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
   const about = document.getElementById('chi-siamo');
   const mobile = window.matchMedia('(max-width: 760px)');
 
-  function updateBackToTop() {
+  function updateFloatingActions() {
+    booking.hidden = menu.getBoundingClientRect().bottom > 0;
     backToTop.hidden = mobile.matches
       ? about.getBoundingClientRect().top >= window.innerHeight
       : heroOpening.getBoundingClientRect().bottom > 0;
   }
 
-  updateBackToTop();
+  updateFloatingActions();
   backToTop.classList.add('is-floating');
 
-  listen(window, 'resize', updateBackToTop);
+  listen(window, 'resize', updateFloatingActions);
   if ('ResizeObserver' in window) {
-    observe(ResizeObserver, updateBackToTop).observe(document.body);
+    observe(ResizeObserver, updateFloatingActions).observe(document.body);
   }
 
   listen(backToTop, 'click', event => {
@@ -114,6 +127,9 @@ export default function mount({ observe, listen, requestAnimationFrame, onCleanu
   });
   onCleanup(() => {
     setMastheadHidden(false);
+    masthead.removeAttribute('data-static');
+    controls.removeAttribute('data-static');
+    menu.style.removeProperty('--menu-sticky-height');
     document.documentElement.style.removeProperty('--masthead-height');
   });
 }
