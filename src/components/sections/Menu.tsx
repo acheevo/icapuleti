@@ -3,7 +3,7 @@ import { AllergenCodes, AllergenKey } from './AllergenCodes';
 import allergens from '@/content/allergens.json';
 import Drinks from './Drinks';
 import DishList from './DishList';
-import { isEnglish } from '@/content/restaurant';
+import { isEnglish, language } from '@/content/restaurant';
 
 export default function Menu() {
   return (
@@ -15,14 +15,22 @@ export default function Menu() {
       </div>
       <div className="wrap menu-body">
         <div className="menu-controls" data-scroll-reveal="content">
-          <form className="menu-search" role="search" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} hidden>
-            <div className="menu-search-heading">
-              <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
-              <AllergenToggle />
-            </div>
+          <div className="menu-search-heading">
+            <label htmlFor="menu-query">{isEnglish ? "Search the menu" : "Cerca nel menù"}</label>
+            <button type="button" className="menu-search-trigger" aria-controls="menu-search" aria-expanded="false">
+              <svg className="icon" aria-hidden="true"><use href="#search" /></svg>
+              <span>{isEnglish ? "Search" : "Cerca"}<span className="visually-hidden">{isEnglish ? " the menu" : " nel menù"}</span></span>
+              <span>{isEnglish ? "Close" : "Chiudi"}<span className="visually-hidden">{isEnglish ? " search" : " ricerca"}</span></span>
+            </button>
+            <AllergenToggle />
+            <a className="menu-call" href="tel:+390444490009" aria-label={isEnglish ? "Call to book" : "Chiama per prenotare"}>
+              <svg width="21" height="21" fill="currentColor" aria-hidden="true"><use href="#material-phone" /></svg>
+            </a>
+          </div>
+          <form className="menu-search" id="menu-search" lang={language} role="search" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} hidden>
             <div className="menu-search-field">
               <svg className="icon" aria-hidden="true"><use href="#search" /></svg>
-              <input id="menu-query" type="search" placeholder={isEnglish ? "E.g. pizza, beer, lemon" : "Es. pizza, birra, limone"} autoComplete="off" enterKeyHint="search" />
+              <input id="menu-query" aria-label={isEnglish ? "Search the menu" : "Cerca nel menù"} type="search" placeholder={isEnglish ? "E.g. pizza, beer, lemon" : "Es. pizza, birra, limone"} autoComplete="off" enterKeyHint="search" />
               <button type="reset" hidden>{isEnglish ? "Clear" : "Cancella"}</button>
             </div>
             <p className="menu-search-status" role="status" aria-atomic="true" />
@@ -33,7 +41,16 @@ export default function Menu() {
             <button type="button" id="tab-bevande" role="tab" aria-controls="menu-bevande" aria-selected="false" tabIndex={-1}>{isEnglish ? "Drinks" : "Bevande"}</button>
           </div>
         </div>
+        <p className="allergen-reminder">
+          {isEnglish ? "Dishes without codes may still contain allergens. Ask us before ordering." : "Anche i piatti senza codice possono contenere allergeni. Chiedi al personale prima di ordinare."}
+        </p>
         <div className="menu-search-results" hidden />
+        <p className="menu-suggestion" data-query="dessert" hidden>
+          {isEnglish ? "Our desserts change often. " : "I dolci cambiano spesso. "}<a href="tel:+390444490009">{isEnglish ? "Call us to ask about today’s desserts" : "Chiamaci per conoscere i dolci di oggi"}</a>.
+        </p>
+        <p className="menu-suggestion" data-query="lunch" hidden>
+          {isEnglish ? <><a href="tel:+390444490009">Call for today’s set lunch</a>, served Monday to Friday.</> : <>Per il menù fisso di oggi, <a href="tel:+390444490009">chiamaci</a>. Lo serviamo a pranzo dal lunedì al venerdì.</>}
+        </p>
         <div className="menu-browser" data-scroll-reveal="content">
           <div className="menu-columns">
             <div className="menu-side">
@@ -44,7 +61,7 @@ export default function Menu() {
                   <div className="menu-category-content">
                     <h4>{isEnglish ? "Seafood starters" : "Antipasti di pesce"}</h4>
                     <DishList group="seafoodStarters" />
-                    <h4>{isEnglish ? "Seafood first courses" : "Primi piatti di pesce"}</h4>
+                    <h4 data-search-alias="pasta">{isEnglish ? "Seafood first courses" : "Primi piatti di pesce"}</h4>
                     <DishList group="seafoodFirstCourses" />
                     <h4>{isEnglish ? "Seafood mains" : "Secondi piatti di pesce"}</h4>
                     <DishList group="seafoodMains" />
@@ -55,7 +72,7 @@ export default function Menu() {
                   <div className="menu-category-content">
                     <h4>{isEnglish ? "Starters" : "Antipasti"}</h4>
                     <DishList group="starters" />
-                    <h4>{isEnglish ? "Pasta and risotto" : "Primi piatti"}</h4>
+                    <h4 data-search-alias="primi piatti">{isEnglish ? "Pasta and gnocchi" : "Pasta e gnocchi"}</h4>
                     <DishList group="firstCourses" />
                     <h4>{isEnglish ? "Meat mains" : "Secondi piatti di carne"}</h4>
                     <DishList group="meatMains" />
@@ -79,8 +96,12 @@ export default function Menu() {
                   </div>
                 </details>
                 <details className="menu-category">
-                  <summary><span><span data-category-name="">{isEnglish ? "Snacks" : "Stuzzicherie"}</span><AllergenCodes codes={allergens.categories.snacks} /></span></summary>
+                  <summary>{isEnglish ? "Snacks" : "Stuzzicherie"}</summary>
                   <div className="menu-category-content">
+                    <div className="category-allergens">
+                      {isEnglish ? "Category allergens for snacks" : "Allergeni della categoria Stuzzicherie"}
+                      <AllergenCodes codes={allergens.categories.snacks} />
+                    </div>
                     <DishList group="snacks" />
                   </div>
                 </details>
@@ -106,6 +127,7 @@ export default function Menu() {
             <div className="menu-side">
               <section className="menu-column" data-menu-search-group="pizza pizze" id="menu-pizzeria" aria-labelledby="menu-pizzeria-titolo">
                 <h3 id="menu-pizzeria-titolo">{isEnglish ? "Pizzeria" : "La pizzeria"}</h3>
+                <p className="pizza-hours">{isEnglish ? "At lunchtime, we serve pizza on Thursdays only." : "A pranzo serviamo la pizza solo il giovedì."}</p>
                 <details className="menu-category">
                   <summary>{isEnglish ? "Classic pizzas" : "Pizze tradizionali"}</summary>
                   <div className="menu-category-content">

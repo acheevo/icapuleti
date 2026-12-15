@@ -19,7 +19,7 @@ export const AllergenReferences: Story = {
     if (!salmon) throw new Error('Missing grilled salmon');
     const link = within(salmon).getByRole('link', { name: 'Allergeni 4 Pesce' });
     await expect(link).toHaveAttribute('href', '#allergeni');
-    await expect(link).toHaveStyle({ fontSize: '8px' });
+    await expect(link).toHaveStyle({ fontSize: '14px' });
   },
 };
 

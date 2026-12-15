@@ -20,7 +20,7 @@ export const Mobile: Story = {
     await expect(details).not.toBeVisible()
     await userEvent.click(toggle)
     await waitFor(() => expect(details).toBeVisible())
-    await expect(toggle).toHaveAccessibleName('Leggi meno')
+    await expect(toggle).toHaveAccessibleName('Leggi meno su di noi')
     await userEvent.keyboard('{Enter}')
     await waitFor(() => expect(details).not.toBeVisible())
   },
@@ -33,7 +33,7 @@ export const MobileExpanded: Story = {
     await userEvent.click(canvas.getByRole('button', { name: /Leggi di più/ }))
     const lastParagraph = canvas.getByText(/^Amiamo fermarci/)
     await waitFor(() => expect(lastParagraph).toBeVisible())
-    const collapse = canvas.getByRole('button', { name: 'Leggi meno' })
+    const collapse = canvas.getByRole('button', { name: 'Leggi meno su di noi' })
     await expect(lastParagraph.compareDocumentPosition(collapse) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   },
 }

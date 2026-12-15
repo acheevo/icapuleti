@@ -28,6 +28,7 @@ export const AllReviews: Story = {
 export const Comments: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
+    await expect(canvas.getByRole('img', { name: '49 recensioni da 1 stella' })).toBeVisible()
     const comments = canvas.getByRole('button', { name: /Con commento/ })
     await userEvent.click(comments)
     await expect(comments).toHaveAttribute('aria-pressed', 'true')

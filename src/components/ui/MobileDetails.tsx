@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { isEnglish } from '@/content/restaurant';
 
-export default function MobileDetails({ id, children }: { id: string; children: ReactNode }) {
+export default function MobileDetails({ id, context, children }: { id: string; context: string; children: ReactNode }) {
   const [expanded, setExpanded] = useState(false);
   const more = isEnglish ? "Read more…" : "Leggi di più…";
   const less = isEnglish ? "Read less" : "Leggi meno";
@@ -26,7 +26,7 @@ export default function MobileDetails({ id, children }: { id: string; children: 
           setExpanded(!expanded);
         }}
       >
-        {expanded ? less : more}
+        {expanded ? less : more}<span className="visually-hidden"> {context}</span>
       </button>
     </>
   );

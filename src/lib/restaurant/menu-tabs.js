@@ -27,7 +27,7 @@ export default function mount({ listen, onCleanup }) {
 
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
-      headings[index].hidden = useTabs;
+      headings[index].classList.toggle('visually-hidden', useTabs);
       panel.hidden = useTabs && !selected;
       panel.setAttribute('aria-labelledby', useTabs ? tab.id : headings[index].id);
 
@@ -78,7 +78,9 @@ export default function mount({ listen, onCleanup }) {
 
   function openLinkedAllergens() {
     if (window.location.hash === '#allergeni') {
-      document.getElementById('allergeni').parentElement.open = true;
+      const legend = document.getElementById('allergeni');
+      legend.parentElement.open = true;
+      legend.focus({ preventScroll: true });
     }
   }
 

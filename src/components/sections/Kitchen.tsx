@@ -1,3 +1,4 @@
+import MotionButton from '@/components/ui/MotionButton';
 import MobileDetails from '@/components/ui/MobileDetails';
 import GalleryArrow from '@/components/ui/GalleryArrow';
 import { isEnglish } from '@/content/restaurant';
@@ -6,26 +7,14 @@ export default function Kitchen() {
   return (
     <section className="kitchen-section" id="cucina" aria-labelledby="cucina-titolo">
       <div className="wrap kitchen">
-        <div className="kitchen-copy">
-          <h2 id="cucina-titolo" data-scroll-reveal="heading">{isEnglish ? "From our kitchen" : "La nostra cucina"}</h2>
-          <div className="kitchen-text" data-scroll-reveal="content">
-            <p>{isEnglish
-              ? "A margherita, a plate of pasta or baccalà alla vicentina. We cook with the seasons, choosing ingredients each day for simple, honest dishes that let the flavours speak for themselves. Autumn brings salt cod, summer brings vegetables from the garden. We give our dough all the time it needs to rest, so the pizza comes out light and easy to digest. In the kitchen, we prepare traditional favourites with care. We want you to feel at home with every course."
-              : "Una margherita, un piatto di pasta o il baccalà alla vicentina. La nostra cucina segue il ritmo delle stagioni: ingredienti scelti ogni giorno, piatti semplici e sinceri, dove il sapore parla da solo. In autunno arriva il baccalà, in estate le verdure dell'orto. La pizza esce leggera e digeribile, con un impasto che riposa quanto serve; la cucina propone i classici della tradizione, preparati con cura. Ogni portata è pensata per farti stare bene a tavola."}</p>
-            <MobileDetails id="kitchen-details">
-              <p>{isEnglish
-                ? "From Monday to Friday, our set lunch lets you eat well and head back to work happy. You’ll also find wines and beers chosen to go with each course."
-                : "A pranzo, dal lunedì al venerdì, c'è il menù fisso: si mangia bene e si torna al lavoro contenti. In carta trovi anche vini e birre scelti per accompagnare ogni portata."}</p>
-              <p>{isEnglish
-                ? "And to finish? Ask your waiter what’s for dessert today. Our special changes often, so let us tempt you and end dinner on a sweet note."
-                : "E per finire? Chiedici quali dolci ci sono oggi: il dolce del giorno cambia spesso, chiedilo al cameriere e lasciati tentare. Chiudi la cena in dolcezza."}</p>
-            </MobileDetails>
-          </div>
-        </div>
+        <h2 id="cucina-titolo" data-scroll-reveal="heading">{isEnglish ? "From our kitchen" : "La nostra cucina"}</h2>
         <div className="food-gallery" data-scroll-reveal="media" role="region" aria-label={isEnglish ? "I Capuleti photos" : "Foto dei Capuleti"} data-carousel={isEnglish ? "carousel" : "carosello"} data-photo-label={isEnglish ? "photo" : "foto"} data-separator={isEnglish ? "of" : "di"}>
-          <div className="food-gallery-tabs" role="tablist" aria-label={isEnglish ? "Photo category" : "Tipo di foto"} hidden>
-            <button id="gallery-tab-pizza" type="button" role="tab" aria-controls="pizza-gallery" aria-selected="true">{"Pizza"}</button>
-            <button id="gallery-tab-dishes" type="button" role="tab" aria-controls="dishes-gallery" aria-selected="false" tabIndex={-1}>{isEnglish ? "Cuisine" : "Cucina"}</button>
+          <div className="food-gallery-bar">
+            <div className="food-gallery-tabs" role="tablist" aria-label={isEnglish ? "Photo category" : "Tipo di foto"} hidden>
+              <button id="gallery-tab-pizza" type="button" role="tab" aria-controls="pizza-gallery" aria-selected="true">{"Pizza"}</button>
+              <button id="gallery-tab-dishes" type="button" role="tab" aria-controls="dishes-gallery" aria-selected="false" tabIndex={-1}>{isEnglish ? "Cuisine" : "Cucina"}</button>
+            </div>
+            <MotionButton play={isEnglish ? "Start slideshow" : "Avvia la rotazione"} pause={isEnglish ? "Stop slideshow" : "Ferma la rotazione"} />
           </div>
           <div className="food-gallery-stage">
             <section className="food-gallery-set" id="pizza-gallery" aria-labelledby="pizza-gallery-title" data-interval="6200">
@@ -103,6 +92,22 @@ export default function Kitchen() {
           <div className="food-gallery-thumbnails" role="group" aria-label={isEnglish ? "Choose a photo" : "Scegli una foto"} />
           <div className="thumbnail-pages" data-label={isEnglish ? "Thumbnail page" : "Pagina miniature"} />
           <div className="pagination-dots" aria-hidden="true" />
+        </div>
+        <div className="kitchen-text" data-scroll-reveal="content">
+          <p>{isEnglish
+            ? "From margherita pizza to Vicenza-style cod, we cook with the seasons. We let our dough rest and choose our ingredients each day."
+            : "Dalla margherita al baccalà alla vicentina, seguiamo le stagioni. Lasciamo riposare l’impasto e scegliamo ogni giorno gli ingredienti per i nostri piatti."}</p>
+          <MobileDetails id="kitchen-details" context={isEnglish ? "about our kitchen" : "sulla nostra cucina"}>
+            <p>{isEnglish
+              ? "Autumn brings salt cod, summer brings vegetables from the garden. Our pizzas are light and easy to digest, and we prepare traditional favourites with care. We want you to feel at home with every course."
+              : "In autunno arriva il baccalà, in estate le verdure dell’orto. La pizza esce leggera e digeribile e in cucina prepariamo con cura i classici della tradizione. Ogni portata è pensata per farti stare bene a tavola."}</p>
+            <p>{isEnglish
+              ? "From Monday to Friday, our set lunch lets you eat well and head back to work happy. You’ll also find wines and beers chosen to go with each course."
+              : "A pranzo, dal lunedì al venerdì, c’è il menù fisso: si mangia bene e si torna al lavoro contenti. In carta trovi anche vini e birre scelti per accompagnare ogni portata."}</p>
+            <p>{isEnglish
+              ? "Ask us what we’ve made for dessert today."
+              : "Per finire, chiedici quali dolci abbiamo preparato oggi."}</p>
+          </MobileDetails>
         </div>
       </div>
     </section>

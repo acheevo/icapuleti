@@ -16,6 +16,10 @@ export function enhanceRestaurant() {
   return mountBehaviors(behaviors);
 }
 
+export function enhanceMenu() {
+  return mountBehaviors([menuTabs, menuSearch]);
+}
+
 export function enhanceFoodGalleries() {
   return mountBehaviors([foodGalleries]);
 }

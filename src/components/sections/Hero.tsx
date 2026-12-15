@@ -1,3 +1,4 @@
+import MotionButton from '@/components/ui/MotionButton';
 import { isEnglish } from '@/content/restaurant';
 
 export default function Hero() {
@@ -5,8 +6,9 @@ export default function Hero() {
     <div className="opening">
       <section className="wrap hero" aria-labelledby="titolo">
         <div className="quick-info quick-info-mobile" role="group" aria-label={isEnglish ? "Plan your visit" : "Informazioni per la visita"}><a href={"https://www.google.com/maps/dir/?api=1&destination=I%20Capuleti%2C%20Largo%20Vittorio%20Boschetti%209%2C%2036075%20Montecchio%20Maggiore%20VI"}><svg className="icon" aria-hidden="true"><use href="#pin" /></svg>{"Largo Vittorio Boschetti, 9"}</a><a href="#orari">{isEnglish ? "Lunch and dinner hours" : "Orari di pranzo e cena"}</a></div>
+        <MotionButton play={isEnglish ? "Play video" : "Riproduci il video"} pause={isEnglish ? "Pause video" : "Metti in pausa il video"} />
         <div className="hero-copy">
-          <h1 id="titolo">{isEnglish ? "Sit down and" : "A tavola,"}<br /><em>{isEnglish ? "feel at home." : "come a casa."}</em></h1>
+          <h1 id="titolo">{isEnglish ? "Take a seat." : "A tavola,"}<br /><em>{isEnglish ? "Feel at home." : "come a casa."}</em></h1>
           <p>{isEnglish ? "Pizza, dishes from the Veneto and homemade desserts in Montecchio Maggiore." : "Pizza, cucina veneta e dolci fatti in casa, a Montecchio Maggiore."}</p>
           <div className="hero-actions"><a className="button button-primary" href="#menu">{isEnglish ? "Browse the menu" : "Sfoglia il menù"}</a><a className="button button-outline" href="tel:+390444490009">{isEnglish ? "Call to book" : "Chiama per prenotare"}</a></div>
           <div className="quick-info" role="group" aria-label={isEnglish ? "Plan your visit" : "Informazioni per la visita"}><a href={"https://www.google.com/maps/dir/?api=1&destination=I%20Capuleti%2C%20Largo%20Vittorio%20Boschetti%209%2C%2036075%20Montecchio%20Maggiore%20VI"}><svg className="icon" aria-hidden="true"><use href="#pin" /></svg>{"Largo Vittorio Boschetti, 9"}</a><a href="#orari">{isEnglish ? "Lunch and dinner hours" : "Orari di pranzo e cena"}</a></div>
