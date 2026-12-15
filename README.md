@@ -37,6 +37,12 @@ The TypeScript range stays on 6.0 while typescript-eslint requires a compiler ve
 - `index.html` defines the initial page title and favicon.
 - [AGENTS.md](AGENTS.md) describes the workflow and verification for coding agents.
 
+## Refresh the Google reviews
+
+The site renders a dated snapshot from `src/content/reviews.ts` without fetching Google data at runtime. Open the Maps listing linked in that file and sort reviews by **Newest**. Update the checked date, overall rating, five-to-one star counts and popular topics together. Check that the counts add up to the number displayed on Google.
+
+Keep the ten most recent entries in order, including ratings without text. Use short original excerpts and English translations for written reviews. Keep visit information in the separate note field. Record category scores in food, service, atmosphere order and mark pizza mentions using the full review. Check both locales at `/#recensioni` and `/en.html#recensioni` before publishing.
+
 ## Docker
 
 Run the production build on host port `3000` and container port `8080`:

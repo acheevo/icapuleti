@@ -1,7 +1,10 @@
 export default function mount({ clearTimeout, setTimeout, listen, requestAnimationFrame, observe, onCleanup }) {
   for (const gallery of document.querySelectorAll('.food-gallery')) {
-    const controls = gallery.querySelector('.food-gallery-controls');
-    const count = gallery.querySelector('.food-gallery-count');
+    const controls = gallery.querySelector('.gallery-steps');
+    const dots = gallery.querySelector('.pagination-dots');
+    const thumbnails = gallery.querySelector('.food-gallery-thumbnails');
+    const pages = gallery.querySelector('.thumbnail-pages');
+    const pageSize = 5;
     const stepButtons = Array.from(controls.querySelectorAll('[data-step]'));
     const stage = gallery.querySelector('.food-gallery-stage');
     const tabList = gallery.querySelector('.food-gallery-tabs');
@@ -20,6 +23,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
     let timer;
     let swipe;
     let transition;
+    let glide;
 
     function prepareNearby({ slides, index }) {
       if (!inView) return;
@@ -36,7 +40,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       clearTimeout(timer);
       photos.setAttribute('aria-live', rotating ? 'off' : 'polite');
 
-      if (rotating && inView && !hovered && !document.hidden && !transition && !swipe) {
+      if (rotating && inView && !hovered && !document.hidden && !transition && !glide && !swipe) {
         timer = setTimeout(() => {
           step(1);
           syncRotation();
@@ -44,24 +48,150 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       }
     }
 
-    function updateCount({ index, slides }) {
-      count.textContent = (index + 1) + ' / ' + slides.length;
+    function createThumbnails(set) {
+      return set.slides.map((slide, position) => {
+        const image = slide.firstElementChild;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', set.photos.id);
+        button.setAttribute('aria-label', `${position + 1}. ${image.alt}`);
+        const thumbnail = image.cloneNode();
+        thumbnail.alt = '';
+        thumbnail.loading = 'lazy';
+        button.append(thumbnail);
+        listen(button, 'click', () => {
+          if (position !== set.index) move(position - set.index);
+          else pause();
+        });
+        return button;
+      });
+    }
+
+    function pageOffset(page) {
+      const start = thumbnails.children[page * pageSize].getBoundingClientRect().left;
+      const offset = start - thumbnails.firstElementChild.getBoundingClientRect().left;
+      return Math.min(offset, thumbnails.scrollWidth - thumbnails.clientWidth);
+    }
+
+    function showPage(page, instant = false) {
+      thumbnails.scrollTo({
+        left: pageOffset(page),
+        behavior: instant || motion.matches ? 'instant' : 'smooth',
+      });
+    }
+
+    function nearestPage() {
+      let nearest = 0;
+      for (let i = 1; i < pages.childElementCount; i++) {
+        if (thumbnails.scrollLeft >= (pageOffset(i - 1) + pageOffset(i)) / 2) nearest = i;
+      }
+      return nearest;
+    }
+
+    function syncPages() {
+      if (!pages.childElementCount || mobile.matches) return;
+      const nearest = nearestPage();
+      const current = pages.querySelector('[aria-current]');
+      if (current === pages.children[nearest]) return;
+      current?.removeAttribute('aria-current');
+      pages.children[nearest].setAttribute('aria-current', 'page');
+    }
+
+    listen(thumbnails, 'scroll', syncPages);
+    let drag;
+    listen(thumbnails, 'pointerdown', event => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !pages.childElementCount) return;
+      drag = { id: event.pointerId, x: event.clientX, left: thumbnails.scrollLeft, page: nearestPage() };
+      event.target.setPointerCapture(event.pointerId);
+    });
+    listen(thumbnails, 'pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      const distance = drag.x - event.clientX;
+      if (!drag.moving) {
+        if (Math.abs(distance) < 5) return;
+        drag.moving = true;
+        pause();
+        // Release over the strip, so dragging a thumbnail never clicks it.
+        thumbnails.setPointerCapture(event.pointerId);
+        thumbnails.dataset.dragging = '';
+      }
+      thumbnails.scrollLeft = drag.left + distance;
+    });
+    function finishDrag(event) {
+      if (event.pointerId !== drag?.id) return;
+      const { moving, page, left } = drag;
+      drag = undefined;
+      if (!moving) return;
+      const distance = thumbnails.scrollLeft - left;
+      let target = nearestPage();
+      if (target === page && Math.abs(distance) > 45 && event.type === 'pointerup') {
+        target = Math.max(0, Math.min(pages.childElementCount - 1, page + Math.sign(distance)));
+      }
+      delete thumbnails.dataset.dragging;
+      showPage(target);
+    }
+    listen(thumbnails, 'pointerup', finishDrag);
+    listen(thumbnails, 'pointercancel', finishDrag);
+    listen(thumbnails, 'lostpointercapture', event => {
+      if (event.target === thumbnails) finishDrag(event);
+    });
+    listen(pages, 'click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      pause();
+      showPage(Number(button.dataset.page));
+    });
+
+    function updateIndicators(set) {
+      const { index, slides } = set;
+      if (!mobile.matches) {
+        const buttons = set.buttons ??= createThumbnails(set);
+        const changed = thumbnails.firstElementChild !== buttons[0];
+        if (changed) {
+          thumbnails.replaceChildren(...buttons);
+          const total = slides.length > 6 ? Math.ceil(slides.length / pageSize) : 0;
+          pages.replaceChildren(...Array.from({ length: total }, (_, page) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.page = page;
+            button.setAttribute('aria-label', [pages.dataset.label, page + 1, gallery.dataset.separator, total].join(' '));
+            return button;
+          }));
+        }
+        buttons.forEach((button, position) => {
+          button.setAttribute('aria-pressed', String(position === index));
+          button.tabIndex = position === index ? 0 : -1;
+        });
+        if (pages.childElementCount) {
+          const strip = thumbnails.getBoundingClientRect();
+          const selected = buttons[index].getBoundingClientRect();
+          if (changed || selected.left < strip.left || selected.right > strip.right) {
+            showPage(Math.floor(index / pageSize), changed);
+          }
+          syncPages();
+        }
+      }
+      if (dots.childElementCount !== slides.length) {
+        dots.replaceChildren(...slides.map(() => document.createElement('span')));
+      }
+      dots.querySelector('[data-active]')?.removeAttribute('data-active');
+      dots.children[index].dataset.active = 'true';
     }
 
     function clearTransition() {
       const current = transition;
       transition = undefined;
-      current?.animations.forEach(animation => animation.cancel());
+      current?.animation?.cancel();
       current?.layer.remove();
     }
 
-    async function animateChange(previous, next, direction = 0, offset = 0) {
+    async function crossfade(previous, next) {
       if (motion.matches || !stage.animate) return;
 
       let layer = transition?.layer;
       const image = previous.firstElementChild;
       // Keep the last decoded frame visible when several selections arrive before the next photo loads.
-      if ((!layer || transition.animations.length) && image.complete && image.naturalWidth) {
+      if ((!layer || transition.animation) && image.complete && image.naturalWidth) {
         layer = previous.cloneNode(true);
         layer.hidden = false;
         layer.classList.add('food-gallery-outgoing');
@@ -72,8 +202,8 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       }
       if (!layer) return;
 
-      transition?.animations.forEach(animation => animation.cancel());
-      const current = { layer, animations: [] };
+      transition?.animation?.cancel();
+      const current = { layer };
       transition = current;
       const incoming = next.firstElementChild;
       incoming.loading = 'eager';
@@ -81,21 +211,10 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       try {
         await incoming.decode();
         if (transition !== current) return;
-        const slide = mobile.matches && direction !== 0;
-        const timing = {
-          duration: slide ? (offset ? 280 : 550) : 420,
-          easing: 'cubic-bezier(.35, 0, .25, 1)',
-          fill: 'forwards',
-        };
-        if (slide) {
-          current.animations.push(
-            layer.animate([{ transform: `translateX(${offset}%)` }, { transform: `translateX(${-direction * 100}%)` }], timing),
-            next.animate([{ transform: `translateX(${direction * 100 + offset}%)` }, { transform: 'translateX(0)' }], timing),
-          );
-        } else {
-          current.animations.push(layer.animate([{ opacity: 1 }, { opacity: 0 }], timing));
-        }
-        await Promise.all(current.animations.map(animation => animation.finished));
+        current.animation = layer.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 360, easing: 'ease-out', fill: 'forwards',
+        });
+        await current.animation.finished;
       } catch {
         // Remove the outgoing photo if an animation is interrupted or a photo fails to load.
       } finally {
@@ -106,17 +225,68 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       }
     }
 
-    function step(direction, offset = 0) {
+    // Keep real neighbouring photos on one track throughout a drag and its release.
+    function positionSlides({ slides, index }, moving) {
+      slides.forEach((slide, position) => {
+        let distance = position - index;
+        if (distance > slides.length / 2) distance -= slides.length;
+        if (distance < -slides.length / 2) distance += slides.length;
+        slide.hidden = distance !== 0 && (!moving || Math.abs(distance) > 2);
+        slide.setAttribute('aria-hidden', String(distance !== 0));
+        slide.style.transform = moving && !slide.hidden ? `translateX(${distance * 100}%)` : '';
+      });
+    }
+
+    function stopGlide() {
+      glide?.cancel();
+      glide = undefined;
+    }
+
+    function trackOffset(photos) {
+      if (!glide) return 0;
+      const transform = getComputedStyle(photos).transform;
+      return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41 / photos.clientWidth;
+    }
+
+    function settle(set, from) {
+      stopGlide();
+      set.photos.style.transform = '';
+      if (motion.matches || Math.abs(from) < .001) {
+        positionSlides(set, false);
+        return;
+      }
+      positionSlides(set, true);
+      glide = set.photos.animate([
+        { transform: `translateX(${from * 100}%)` },
+        { transform: 'translateX(0)' },
+      ], {
+        duration: 220 + 230 * Math.min(1, Math.abs(from)),
+        easing: 'cubic-bezier(.22, .72, .24, 1)',
+      });
+      glide.onfinish = event => {
+        if (glide !== event.target) return;
+        glide = undefined;
+        positionSlides(set, false);
+        syncRotation();
+      };
+    }
+
+    function step(direction, offset) {
       const set = sets[activeIndex];
-      const { slides } = set;
+      const { slides, photos } = set;
       const previous = slides[set.index];
-      previous.hidden = true;
+      const from = offset ?? trackOffset(photos);
       set.index = (set.index + direction + slides.length) % slides.length;
       const slide = slides[set.index];
       slide.firstElementChild.loading = 'eager';
-      slide.hidden = false;
-      animateChange(previous, slide, direction, offset);
-      updateCount(set);
+      if (mobile.matches) {
+        clearTransition();
+        settle(set, direction + from);
+      } else {
+        positionSlides(set, false);
+        crossfade(previous, slide);
+      }
+      updateIndicators(set);
       prepareNearby(set);
     }
 
@@ -125,7 +295,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       syncRotation();
     }
 
-    function move(direction, offset = 0) {
+    function move(direction, offset) {
       if (!mobile.matches) autoRotate = false;
       step(direction, offset);
       syncRotation();
@@ -133,8 +303,8 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
 
     function selectSet(index) {
       const previous = sets[activeIndex];
+      resetGesture();
       activeIndex = index;
-      clearSwipe();
       sets.forEach(({ panel }, position) => {
         const selected = position === index;
         panel.hidden = !selected;
@@ -144,9 +314,9 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
 
       const set = sets[index];
       for (const button of stepButtons) button.setAttribute('aria-controls', set.photos.id);
-      updateCount(set);
+      updateIndicators(set);
       prepareNearby(set);
-      if (set !== previous) animateChange(previous.slides[previous.index], set.slides[set.index]);
+      if (set !== previous) crossfade(previous.slides[previous.index], set.slides[set.index]);
       syncRotation();
     }
 
@@ -199,6 +369,7 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       if (event.defaultPrevented || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
+      if (thumbnails.contains(event.target)) thumbnails.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     });
     listen(gallery, 'pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
@@ -210,62 +381,61 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       hovered = false;
       syncRotation();
     });
-    function clearSwipe() {
-      if (!swipe) return;
-      swipe.active.style.removeProperty('transform');
-      swipe.preview?.remove();
-      if (stage.hasPointerCapture(swipe.id)) stage.releasePointerCapture(swipe.id);
+    function resetGesture() {
+      drag = undefined;
+      delete thumbnails.dataset.dragging;
+      const set = sets[activeIndex];
+      stopGlide();
+      if (swipe && stage.hasPointerCapture(swipe.id)) stage.releasePointerCapture(swipe.id);
       swipe = undefined;
+      set.photos.style.transform = '';
+      positionSlides(set, false);
     }
 
     listen(stage, 'pointerdown', event => {
-      const { photos, slides, index } = sets[activeIndex];
-      if (event.pointerType !== 'touch' || !event.isPrimary || !photos.contains(event.target)) return;
-      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, active: slides[index] };
+      const set = sets[activeIndex];
+      if (event.pointerType !== 'touch' || !event.isPrimary || !set.photos.contains(event.target)) return;
+      const start = trackOffset(set.photos);
+      if (glide) {
+        stopGlide();
+        set.photos.style.transform = `translateX(${start * 100}%)`;
+      }
+      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, start, offset: start };
       stage.setPointerCapture(event.pointerId);
       syncRotation();
     });
+
     listen(stage, 'pointermove', event => {
       if (swipe?.id !== event.pointerId) return;
       const dx = event.clientX - swipe.x;
       const dy = event.clientY - swipe.y;
-      if (!swipe.horizontal && (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy))) return;
-      swipe.horizontal = true;
-      if (!mobile.matches || motion.matches) return;
-
-      const { photos, slides, index } = sets[activeIndex];
-      const direction = dx < 0 ? 1 : -1;
-      if (swipe.direction !== direction) {
+      const set = sets[activeIndex];
+      if (!swipe.horizontal) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) <= Math.abs(dy)) return;
+        swipe.horizontal = true;
         clearTransition();
-        swipe.preview?.remove();
-        swipe.preview = slides[(index + direction + slides.length) % slides.length].cloneNode(true);
-        swipe.preview.hidden = false;
-        swipe.preview.setAttribute('aria-hidden', 'true');
-        swipe.preview.classList.add('food-gallery-preview');
-        photos.append(swipe.preview);
-        swipe.direction = direction;
+        if (mobile.matches && !motion.matches) positionSlides(set, true);
       }
+      if (!mobile.matches || motion.matches) return;
+      swipe.offset = Math.max(-1, Math.min(1, swipe.start + dx / set.photos.clientWidth));
+      set.photos.style.transform = `translateX(${swipe.offset * 100}%)`;
+    });
 
-      swipe.offset = Math.max(-100, Math.min(100, 100 * dx / photos.clientWidth));
-      swipe.active.style.transform = `translateX(${swipe.offset}%)`;
-      swipe.preview.style.transform = `translateX(${direction * 100 + swipe.offset}%)`;
-    });
-    listen(stage, 'pointerup', event => {
+    function finishSwipe(event) {
       if (swipe?.id !== event.pointerId) return;
-      const { horizontal, x, direction, offset } = swipe;
+      const { horizontal, offset, x } = swipe;
+      swipe = undefined;
       const dx = event.clientX - x;
-      const next = dx < 0 ? 1 : -1;
-      clearSwipe();
-      if (horizontal && Math.abs(dx) >= 45) move(next, next === direction ? offset : 0);
-      else syncRotation();
-    });
-    function cancelSwipe(event) {
-      if (swipe?.id !== event.pointerId) return;
-      clearSwipe();
-      syncRotation();
+      if (event.type === 'pointerup' && horizontal && Math.abs(dx) >= 45) {
+        move(dx < 0 ? 1 : -1, offset);
+      } else {
+        if (mobile.matches) settle(sets[activeIndex], offset);
+        syncRotation();
+      }
     }
-    listen(stage, 'pointercancel', cancelSwipe);
-    listen(stage, 'lostpointercapture', cancelSwipe);
+    listen(stage, 'pointerup', finishSwipe);
+    listen(stage, 'pointercancel', finishSwipe);
+    listen(stage, 'lostpointercapture', finishSwipe);
 
     if ('IntersectionObserver' in window) {
       const observer = observe(IntersectionObserver, ([entry]) => {
@@ -275,19 +445,25 @@ export default function mount({ clearTimeout, setTimeout, listen, requestAnimati
       }, { threshold: .2 });
       observer.observe(gallery);
     }
-    listen(document, 'visibilitychange', syncRotation);
+    listen(document, 'visibilitychange', () => {
+      if (document.hidden) resetGesture();
+      syncRotation();
+    });
     listen(mobile, 'change', () => {
-      clearSwipe();
+      resetGesture();
+      updateIndicators(sets[activeIndex]);
       clearTransition();
       syncRotation();
     });
     listen(motion, 'change', () => {
-      clearSwipe();
+      resetGesture();
       clearTransition();
       pause();
     });
     onCleanup(() => {
-      clearSwipe();
+      pages.replaceChildren();
+      thumbnails.replaceChildren();
+      resetGesture();
       clearTransition();
     });
   }
