@@ -1,5 +1,5 @@
 import GalleryArrow from '@/components/ui/GalleryArrow';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { isEnglish, language } from '@/content/restaurant';
 import { googleReviews, reviews, type Review } from '@/content/reviews';
 
@@ -19,11 +19,22 @@ const filters = [
 ].filter(option => option.entries.length > 0);
 
 function Stars({ rating }: { rating: number }) {
+  const gradient = useId();
   const score = rating.toLocaleString(locale);
   return (
-    <span className="review-stars" role="img" aria-label={isEnglish ? `${score} out of 5 stars` : `${score} stelle su 5`}>
-      <span style={{ width: `${rating * 20}%` }} />
-    </span>
+    <svg className="review-stars" viewBox="0 0 120 24" role="img" aria-label={isEnglish ? `${score} out of 5 stars` : `${score} ${rating === 1 ? 'stella' : 'stelle'} su 5`}>
+      <defs>
+        <linearGradient id={gradient} gradientUnits="userSpaceOnUse" x1="0" x2="120">
+          <stop offset={rating / 5} stopColor="var(--star)" />
+          <stop offset={rating / 5} stopColor="var(--star-empty)" />
+        </linearGradient>
+      </defs>
+      <g fill={`url(#${gradient})`} stroke="var(--muted)" strokeLinejoin="round" strokeWidth="1.25">
+        {[0, 24, 48, 72, 96].map(x => (
+          <path key={x} d={`M${x + 12} 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.1-5.9 3.1 1.2-6.6-4.8-4.6 6.6-.9z`} />
+        ))}
+      </g>
+    </svg>
   );
 }
 
@@ -42,7 +53,10 @@ function ReviewCard({ review }: { review: Review }) {
         <span className="review-avatar" aria-hidden="true">{name[0].toUpperCase()}</span>
         <div><strong>{name}</strong>{meta && <small>{meta}</small>}</div>
       </div>
-      <Stars rating={rating} />
+      <div className="review-rating">
+        <Stars rating={rating} />
+        <span aria-hidden="true">{rating}/5</span>
+      </div>
       {excerpt && <p className="review-quote">“{excerpt[language]}”</p>}
       {note && <p>{note[language]}</p>}
       {scores ? (
@@ -108,12 +122,11 @@ export default function Reviews() {
       <div className="wrap review-panel" data-scroll-reveal="content">
         <div className="review-heading">
           <h2 id="reviews-title"><svg aria-hidden="true"><use href="#google-mark" /></svg>{isEnglish ? 'Google reviews' : 'Recensioni Google'}</h2>
-          <a className="text-link" href={url}>{isEnglish ? 'View on Google Maps' : 'Vedi su Google Maps'}<svg className="icon" aria-hidden="true"><use href="#external" /></svg></a>
         </div>
         <div className="review-overview">
           <div className="review-distribution">
             {ratings.map(({ stars, count }) => (
-              <div key={stars} aria-label={isEnglish ? `${stars} stars: ${count}` : `${stars} stelle: ${count}`} role="img">
+              <div key={stars} aria-label={isEnglish ? `${count} ${stars}-star reviews` : `${count} recensioni da ${stars} ${stars === 1 ? 'stella' : 'stelle'}`} role="img">
                 {stars}<span><span style={{ width: `${100 * count / total}%` }} /></span>{count}
               </div>
             ))}
@@ -131,7 +144,7 @@ export default function Reviews() {
           </div>
         </div>
         <div className="review-selection">
-          <p>{isEnglish ? 'Latest 10 reviews' : 'Ultime 10 recensioni'} <span>· <time dateTime={checked}>{date}</time></span></p>
+          <p>{isEnglish ? '10 recent reviews' : '10 recensioni recenti'} <span>· {isEnglish ? 'Updated' : 'Aggiornate il'} <time dateTime={checked}>{date}</time></span></p>
           <div className="review-filters" role="group" aria-label={isEnglish ? 'Filter reviews' : 'Filtra recensioni'}>
             {filters.map(({ label, entries: matches }, i) => (
               <button key={label} type="button" aria-pressed={i === filter} aria-controls="review-list"
@@ -151,7 +164,7 @@ export default function Reviews() {
             }}>
             {entries.map(review => <ReviewCard key={review.name} review={review} />)}
           </ul>
-          <div className="gallery-steps" hidden={entries.length < 2}>
+          <div className="gallery-steps" hidden={pageCount <= 1 || entries.length < 2}>
             {[-1, 1].map(step => (
               <button type="button" key={step} onClick={() => move(step)} aria-controls="review-list"
                 aria-label={step < 0 ? (isEnglish ? 'Previous review' : 'Recensione precedente') : (isEnglish ? 'Next review' : 'Recensione successiva')}>
@@ -167,6 +180,7 @@ export default function Reviews() {
             </div>
           )}
         </div>
+        <a className="text-link" href={url}>{isEnglish ? 'View on Google Maps' : 'Vedi su Google Maps'}<svg className="icon" aria-hidden="true"><use href="#external" /></svg></a>
       </div>
     </section>
   );
